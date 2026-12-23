@@ -4,7 +4,7 @@
 三地市场（A股 / 港股 / 美股）行情与金融时政快讯自动抓取脚本（MVP）
 
 数据源（全部免费）：
-- A股 / 港股指数与快讯：akshare
+- A股 / 港股指数与快讯：akshare（兼容 1.20.x 新旧接口名与常见列名差异）
 - 美股主要指数：yfinance
 - 时政与财经 RSS：feedparser（CNBC、BBC、Google News RSS 中英文订阅源）
 
@@ -12,7 +12,7 @@
 - 统一 UTC ISO-8601 时间戳
 - URL 标准化 + 标题哈希去重
 - 指数退避重试与单源异常隔离
-- 支持 JSON 与 SQLite 双格式输出
+- 支持 JSON 与 SQLite 双格式输出（安全处理 NaN/None，自动兼容旧表结构）
 - 预留可选的大模型（LLM）摘要与情绪打标接口函数
 - 提供 --demo 参数用于在无外网环境验证输出结构
 """
@@ -23,6 +23,7 @@ import argparse
 import hashlib
 import json
 import logging
+import math
 import os
 import re
 import sqlite3
@@ -98,6 +99,80 @@ def retry_call(
             else:
                 logger.error("[%s] 连续 %d 次失败，跳过该数据源: %s", label, retries, exc)
     raise last_err if last_err else RuntimeError(f"{label} failed")
+
+
+def safe_float(value: Any) -> Optional[float]:
+    """安全将值转换为浮点数；遇到 None、空串、'-'、NaN、Inf 时返回 None。"""
+    if value is None:
+        return None
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, str):
+        cleaned = value.strip().replace(",", "").replace("%", "")
+        if cleaned in ("", "-", "--", "nan", "NaN", "None", "null", "N/A"):
+            return None
+        value = cleaned
+    try:
+        num = float(value)
+    except (TypeError, ValueError):
+        return None
+    if math.isnan(num) or math.isinf(num):
+        return None
+    return num
+
+
+def pick_col(row: Any, candidates: list[str], default: Any = None) -> Any:
+    """兼容 DataFrame 行或字典的常见列名差异。"""
+    keys = list(row.index) if hasattr(row, "index") else list(row.keys())
+    for cand in candidates:
+        if cand in keys:
+            val = row[cand]
+            if val is not None and str(val).strip() not in ("", "nan", "NaN", "None"):
+                return val
+    return default
+
+
+def find_col_name(df: Any, candidates: list[str]) -> Optional[str]:
+    """在 DataFrame 列名中按优先级查找第一个存在的列。"""
+    cols = set(str(c) for c in df.columns)
+    for cand in candidates:
+        if cand in cols:
+            return cand
+    return None
+
+
+def get_ak_func(ak_module: Any, names: tuple[str, ...]) -> tuple[Optional[str], Optional[Callable[..., Any]]]:
+    """按优先级查找 akshare 可用函数名，兼容新旧版本更名。"""
+    for name in names:
+        fn = getattr(ak_module, name, None)
+        if callable(fn):
+            return name, fn
+    return None, None
+
+
+def call_ak_with_compat(
+    ak_module: Any,
+    names: tuple[str, ...],
+    kwargs_candidates: Optional[list[dict[str, Any]]] = None,
+) -> tuple[str, Any]:
+    """优先调用新版 akshare 接口，若抛出参数/更名/版本异常则自动尝试备选接口名。"""
+    kwargs_list = kwargs_candidates or [{}]
+    last_err: Optional[Exception] = None
+    for name in names:
+        fn = getattr(ak_module, name, None)
+        if not callable(fn):
+            continue
+        for kw in kwargs_list:
+            try:
+                return name, fn(**kw)
+            except TypeError as exc:
+                last_err = exc
+                continue
+            except Exception as exc:
+                last_err = exc
+                # 当前函数本身报更名或不可用错误时，继续尝试下一个候选名
+                break
+    raise last_err if last_err else AttributeError(f"未找到可用 akshare 接口: {names}")
 
 
 def now_utc_iso() -> str:
@@ -242,47 +317,76 @@ def enrich_with_llm(item: dict[str, Any]) -> dict[str, Any]:
 # -------------------------
 # 1. A股 / 港股（akshare）
 # -------------------------
+def _parse_index_row(row: Any, idx_id: str, symbol: str, name: str, market: str) -> Optional[dict[str, Any]]:
+    """安全解析单行指数行情，兼容新旧列名并过滤空价格。"""
+    price = safe_float(pick_col(row, ["最新价", "最新", "收盘", "现价", "price", "close"]))
+    if price is None:
+        return None
+    change = safe_float(pick_col(row, ["涨跌额", "涨跌", "change"]))
+    change_pct = safe_float(pick_col(row, ["涨跌幅", "涨幅", "change_pct", "pct_chg"]))
+    return {
+        "id": idx_id,
+        "symbol": symbol,
+        "name": name,
+        "market": market,
+        "price": round(price, 2),
+        "change": round(change, 2) if change is not None else 0.0,
+        "change_pct": round(change_pct, 2) if change_pct is not None else 0.0,
+    }
+
+
 def fetch_cn_hk_indices() -> list[dict[str, Any]]:
-    """使用 akshare 拉取上证指数、深证成指、恒生指数。"""
+    """使用 akshare 拉取上证指数、深证成指、恒生指数（兼容 1.20.44+ 新接口名）。"""
     import akshare as ak  # type: ignore
 
     results: list[dict[str, Any]] = []
 
     def _fetch_a() -> None:
-        df = ak.stock_zh_index_spot_em()
-        targets = {"000001": ("000001.SH", "上证指数", "sh"), "399001": ("399001.SZ", "深证成指", "sz")}
+        # 新版 1.20.44+: index_zh_spot_em；旧版: stock_zh_index_spot_em
+        used_name, df = call_ak_with_compat(ak, ("index_zh_spot_em", "stock_zh_index_spot_em"))
+        if df is None or df.empty:
+            raise ValueError(f"{used_name} 返回空数据")
+
+        code_col = find_col_name(df, ["代码", "symbol", "code", "指数代码"])
+        if not code_col:
+            raise ValueError(f"{used_name} 缺少代码列，实际列名: {list(df.columns)}")
+
+        targets = {
+            "000001": ("000001.SH", "上证指数", "sh"),
+            "399001": ("399001.SZ", "深证成指", "sz"),
+        }
+        code_series = df[code_col].astype(str).str.strip()
         for code, (symbol, name, idx_id) in targets.items():
-            row = df[df["代码"].astype(str) == code]
-            if not row.empty:
-                r = row.iloc[0]
-                results.append(
-                    {
-                        "id": idx_id,
-                        "symbol": symbol,
-                        "name": name,
-                        "market": "A股",
-                        "price": float(r["最新价"]),
-                        "change": float(r["涨跌额"]),
-                        "change_pct": float(r["涨跌幅"]),
-                    }
-                )
+            # 兼容 "000001" 或 "sh000001"/"000001.SH" 形式
+            matched = df[(code_series == code) | (code_series.str.endswith(code))]
+            if not matched.empty:
+                parsed = _parse_index_row(matched.iloc[0], idx_id, symbol, name, "A股")
+                if parsed:
+                    results.append(parsed)
+        logger.info("[akshare A股指数] 使用接口 %s，获取 %d 条有效记录", used_name, len([r for r in results if r["market"] == "A股"]))
 
     def _fetch_hk() -> None:
-        df = ak.stock_hk_index_spot_em()
-        row = df[df["代码"].astype(str) == "HSI"]
-        if not row.empty:
-            r = row.iloc[0]
-            results.append(
-                {
-                    "id": "hsi",
-                    "symbol": "HSI",
-                    "name": "恒生指数",
-                    "market": "港股",
-                    "price": float(r["最新价"]),
-                    "change": float(r["涨跌额"]),
-                    "change_pct": float(r["涨跌幅"]),
-                }
-            )
+        # 新版 1.20.44+: index_hk_spot_em；旧版: stock_hk_index_spot_em
+        used_name, df = call_ak_with_compat(ak, ("index_hk_spot_em", "stock_hk_index_spot_em"))
+        if df is None or df.empty:
+            raise ValueError(f"{used_name} 返回空数据")
+
+        code_col = find_col_name(df, ["代码", "symbol", "code", "指数代码"])
+        name_col = find_col_name(df, ["名称", "name", "指数名称"])
+        if not code_col and not name_col:
+            raise ValueError(f"{used_name} 缺少代码/名称列，实际列名: {list(df.columns)}")
+
+        matched = df.iloc[0:0]
+        if code_col:
+            matched = df[df[code_col].astype(str).str.upper().str.strip() == "HSI"]
+        if matched.empty and name_col:
+            matched = df[df[name_col].astype(str).str.contains("恒生指数", na=False)]
+
+        if not matched.empty:
+            parsed = _parse_index_row(matched.iloc[0], "hsi", "HSI", "恒生指数", "港股")
+            if parsed:
+                results.append(parsed)
+        logger.info("[akshare 港股指数] 使用接口 %s，获取 %d 条有效记录", used_name, len([r for r in results if r["market"] == "港股"]))
 
     for label, fn in (("akshare A股指数", _fetch_a), ("akshare 港股指数", _fetch_hk)):
         try:
@@ -293,37 +397,51 @@ def fetch_cn_hk_indices() -> list[dict[str, Any]]:
 
 
 def fetch_cn_hk_news(limit: int = 12) -> list[dict[str, Any]]:
-    """使用 akshare 拉取全球财经快讯（财联社电报等公开接口）。"""
+    """使用 akshare 拉取全球财经快讯（兼容 1.20.41+ 新接口名 stock_news_global_em）。"""
     import akshare as ak  # type: ignore
 
     items: list[dict[str, Any]] = []
 
-    def _fetch() -> Any:
-        # akshare 版本差异兼容：优先尝试财联社全球电报
-        if hasattr(ak, "stock_info_global_cls"):
-            return ak.stock_info_global_cls(symbol="全部")
-        return ak.stock_info_global_em()
+    def _fetch() -> tuple[str, Any]:
+        # 新版 1.20.41+: stock_news_global_em；旧版兼容: stock_info_global_cls / stock_info_global_em
+        return call_ak_with_compat(
+            ak,
+            ("stock_news_global_em", "stock_info_global_cls", "stock_info_global_em"),
+            kwargs_candidates=[{}, {"symbol": "全部"}],
+        )
 
     try:
-        df = retry_call(_fetch, retries=2, label="akshare 全球快讯")
+        used_name, df = retry_call(_fetch, retries=2, label="akshare 全球快讯")
+        if df is None or df.empty:
+            return items
+
         for _, row in df.head(limit).iterrows():
-            title = str(row.get("标题") or row.get("内容") or "")[:60].strip()
-            summary = str(row.get("内容") or title).strip()
+            raw_title = pick_col(row, ["标题", "title", "新闻标题", "快讯标题"])
+            raw_content = pick_col(row, ["摘要", "内容", "summary", "content", "新闻内容"])
+            title = strip_html(str(raw_title or raw_content or ""))[:80].strip()
+            summary = strip_html(str(raw_content or title)).strip()
+            if not title:
+                continue
             if len(summary) > 160:
                 summary = summary[:157] + "..."
-            raw_time = f"{row.get('发布日期', '')} {row.get('发布时间', '')}".strip()
+
+            pub_date = pick_col(row, ["发布日期", "日期", "date"], "")
+            pub_time = pick_col(row, ["发布时间", "时间", "time", "datetime", "published_at"], "")
+            raw_time = f"{pub_date} {pub_time}".strip() if (pub_date and str(pub_date) not in str(pub_time)) else str(pub_time or pub_date)
+            url = str(pick_col(row, ["链接", "url", "link", "原文链接"], "") or "")
             market = "港股" if ("港股" in title or "恒生" in title) else "A股"
             items.append(
                 {
                     "title": title,
                     "summary": summary,
-                    "source": "akshare 财经快讯",
+                    "source": f"akshare 财经快讯 ({used_name})",
                     "published_at_utc": to_utc_iso(raw_time, assume_tz_offset_hours=8),
                     "market": market,
                     "sentiment": "",
-                    "url": str(row.get("链接") or ""),
+                    "url": normalize_url(url),
                 }
             )
+        logger.info("[akshare 全球快讯] 使用接口 %s，获取 %d 条快讯", used_name, len(items))
     except Exception:
         pass
     return items
@@ -345,12 +463,17 @@ def fetch_us_indices() -> list[dict[str, Any]]:
     for idx_id, ticker, symbol, name in targets:
         def _fetch_one(tk: str = ticker) -> tuple[float, float, float]:
             hist = yf.Ticker(tk).history(period="5d")
-            if hist is None or len(hist) < 2:
-                raise ValueError(f"{tk} 历史数据不足")
-            last_close = float(hist["Close"].iloc[-1])
-            prev_close = float(hist["Close"].iloc[-2])
+            if hist is None or hist.empty:
+                raise ValueError(f"{tk} 历史数据为空")
+            closes = hist["Close"].dropna()
+            if len(closes) < 2:
+                raise ValueError(f"{tk} 有效收盘价不足")
+            last_close = safe_float(closes.iloc[-1])
+            prev_close = safe_float(closes.iloc[-2])
+            if last_close is None or prev_close is None or prev_close == 0:
+                raise ValueError(f"{tk} 收盘价无效")
             change = last_close - prev_close
-            pct = (change / prev_close) * 100 if prev_close else 0.0
+            pct = (change / prev_close) * 100
             return last_close, change, pct
 
         try:
@@ -433,25 +556,57 @@ def save_json(path: Path, payload: dict[str, Any]) -> None:
     logger.info("已写入 JSON：%s（指数 %d 条，快讯 %d 条）", path, len(payload["indices"]), len(payload["news"]))
 
 
+def _ensure_indices_table(cur: sqlite3.Cursor) -> None:
+    """确保 indices_snapshots 表允许 price/change/change_pct 为空；若检测到旧表有 NOT NULL 约束则自动迁移重建。"""
+    cur.execute(
+        """
+        CREATE TABLE IF NOT EXISTS indices_snapshots (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            symbol TEXT NOT NULL,
+            name TEXT NOT NULL,
+            market TEXT NOT NULL,
+            price REAL,
+            change REAL,
+            change_pct REAL,
+            snapshot_utc TEXT NOT NULL
+        )
+        """
+    )
+    cols = cur.execute("PRAGMA table_info(indices_snapshots)").fetchall()
+    # PRAGMA table_info 返回: (cid, name, type, notnull, dflt_value, pk)
+    needs_migration = any(col[1] in ("price", "change", "change_pct") and col[3] == 1 for col in cols)
+    if needs_migration:
+        logger.warning("检测到旧版 indices_snapshots 表含 NOT NULL 约束，正在自动迁移为可空字段...")
+        cur.execute(
+            """
+            CREATE TABLE indices_snapshots_new (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                symbol TEXT NOT NULL,
+                name TEXT NOT NULL,
+                market TEXT NOT NULL,
+                price REAL,
+                change REAL,
+                change_pct REAL,
+                snapshot_utc TEXT NOT NULL
+            )
+            """
+        )
+        cur.execute(
+            """
+            INSERT INTO indices_snapshots_new (symbol, name, market, price, change, change_pct, snapshot_utc)
+            SELECT symbol, name, market, price, change, change_pct, snapshot_utc FROM indices_snapshots
+            """
+        )
+        cur.execute("DROP TABLE indices_snapshots")
+        cur.execute("ALTER TABLE indices_snapshots_new RENAME TO indices_snapshots")
+
+
 def save_sqlite(db_path: Path, indices: list[dict[str, Any]], news: list[dict[str, Any]], snapshot_utc: str) -> None:
     db_path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(db_path)
     try:
         cur = conn.cursor()
-        cur.execute(
-            """
-            CREATE TABLE IF NOT EXISTS indices_snapshots (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                symbol TEXT NOT NULL,
-                name TEXT NOT NULL,
-                market TEXT NOT NULL,
-                price REAL NOT NULL,
-                change REAL NOT NULL,
-                change_pct REAL NOT NULL,
-                snapshot_utc TEXT NOT NULL
-            )
-            """
-        )
+        _ensure_indices_table(cur)
         cur.execute(
             """
             CREATE TABLE IF NOT EXISTS news_items (
@@ -466,14 +621,34 @@ def save_sqlite(db_path: Path, indices: list[dict[str, Any]], news: list[dict[st
             )
             """
         )
+
+        saved_indices = 0
+        skipped_indices = 0
         for idx in indices:
+            price = safe_float(idx.get("price"))
+            change = safe_float(idx.get("change"))
+            change_pct = safe_float(idx.get("change_pct"))
+            if price is None:
+                skipped_indices += 1
+                logger.warning("跳过空价格指数快照：%s (%s)", idx.get("name"), idx.get("symbol"))
+                continue
             cur.execute(
                 """
                 INSERT INTO indices_snapshots (symbol, name, market, price, change, change_pct, snapshot_utc)
                 VALUES (?, ?, ?, ?, ?, ?, ?)
                 """,
-                (idx["symbol"], idx["name"], idx["market"], idx["price"], idx["change"], idx["change_pct"], snapshot_utc),
+                (
+                    str(idx.get("symbol") or ""),
+                    str(idx.get("name") or ""),
+                    str(idx.get("market") or ""),
+                    price,
+                    change,
+                    change_pct,
+                    snapshot_utc,
+                ),
             )
+            saved_indices += 1
+
         for item in news:
             cur.execute(
                 """
@@ -493,7 +668,13 @@ def save_sqlite(db_path: Path, indices: list[dict[str, Any]], news: list[dict[st
                 ),
             )
         conn.commit()
-        logger.info("已更新 SQLite：%s", db_path)
+        logger.info(
+            "已更新 SQLite：%s（写入指数 %d 条，跳过空价格 %d 条，处理快讯 %d 条）",
+            db_path,
+            saved_indices,
+            skipped_indices,
+            len(news),
+        )
     finally:
         conn.close()
 
@@ -507,6 +688,8 @@ def build_demo_payload() -> dict[str, Any]:
         {"id": "hsi", "symbol": "HSI", "name": "恒生指数", "market": "港股", "price": 19842.60, "change": -112.35, "change_pct": -0.56},
         {"id": "spx", "symbol": "SPX", "name": "标普500", "market": "美股", "price": 5984.25, "change": 24.68, "change_pct": 0.41},
         {"id": "ixic", "symbol": "IXIC", "name": "纳斯达克", "market": "美股", "price": 19712.80, "change": 146.12, "change_pct": 0.75},
+        # 故意放入一条空价格/NaN 测试记录，验证安全清洗与 SQLite 不报错
+        {"id": "bad", "symbol": "TEST.NULL", "name": "空值测试指数", "market": "美股", "price": None, "change": float("nan"), "change_pct": None},
     ]
     raw_news = [
         {
@@ -552,13 +735,15 @@ def build_demo_payload() -> dict[str, Any]:
         },
     ]
     news = deduplicate_news([enrich_with_llm(item) for item in raw_news])
+    # JSON 输出也过滤掉 price 为 None 的异常指数行
+    clean_indices = [idx for idx in indices if safe_float(idx.get("price")) is not None]
     return {
         "meta": {
             "is_demo": True,
             "label": "示例演示数据",
             "generated_at_utc": ts,
         },
-        "indices": indices,
+        "indices": clean_indices,
         "news": news,
     }
 
@@ -574,7 +759,12 @@ def main() -> None:
     if args.demo:
         payload = build_demo_payload()
     else:
-        indices = fetch_cn_hk_indices() + fetch_us_indices()
+        raw_indices = fetch_cn_hk_indices() + fetch_us_indices()
+        indices = [
+            idx
+            for idx in raw_indices
+            if safe_float(idx.get("price")) is not None
+        ]
         raw_news = fetch_cn_hk_news() + fetch_rss_news()
         news = deduplicate_news([enrich_with_llm(item) for item in raw_news])
         payload = {
