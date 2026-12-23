@@ -17,7 +17,6 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
-    /* Custom scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
@@ -53,7 +52,7 @@
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight">三地市场快讯聚合看板</h1>
-          <p class="text-xs text-slate-500">A股 · 港股 · 美股 · 宏观时政 MVP</p>
+          <p class="text-xs text-slate-500">A股 · 港股 · 美股 · 宏观时政 · 铀与核电 · 半导体材料 MVP</p>
         </div>
       </div>
 
@@ -91,7 +90,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div class="flex items-center gap-2">
           <h2 class="text-sm font-semibold text-slate-800">代表性市场指数</h2>
-          <span class="px-2 py-0.5 rounded bg-slate-200/80 text-slate-600 text-[11px] font-medium">示例演示数据</span>
+          <span id="indexLabelBadge" class="px-2 py-0.5 rounded bg-slate-200/80 text-slate-600 text-[11px] font-medium">示例演示数据</span>
         </div>
         <span id="indexUpdatedAt" class="text-xs text-slate-500 tabular-nums">演示快照更新：--</span>
       </div>
@@ -110,7 +109,7 @@
 
         <!-- 搜索框与排序 -->
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-          <div class="relative flex-1 sm:w-64">
+          <div class="relative flex-1 sm:w-72">
             <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/>
             </svg>
@@ -148,6 +147,60 @@
       </div>
     </section>
 
+    <!-- 专题跟踪清单板块（「铀与核电」/「半导体材料」专属） -->
+    <section id="topicChecklistSection" class="hidden space-y-6" aria-label="专题跟踪清单">
+      <!-- 关联标的 mini 行情（仅在「铀与核电」且 data.indices 有对应数据时显示） -->
+      <div id="topicQuotesWrap" class="hidden bg-white rounded-xl border border-teal-200 shadow-sm p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-teal-500"></span>
+            <h2 id="topicQuotesTitle" class="text-sm font-semibold text-slate-900">核心跟踪标的</h2>
+            <span id="topicQuotesBadge" class="px-2 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200 text-[11px] font-medium">示例演示数据</span>
+          </div>
+          <span id="topicQuotesSubtitle" class="text-[11px] text-slate-500"></span>
+        </div>
+        <div id="topicQuotesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+      </div>
+
+      <!-- 跟踪清单卡片 -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div id="checklistHeader" class="px-5 py-4 bg-gradient-to-r from-teal-900 to-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold tracking-tight flex items-center gap-2">
+              <svg class="w-4.5 h-4.5 text-teal-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+              </svg>
+              <span id="checklistTitle">跟踪清单</span>
+            </h2>
+            <p id="checklistSubtitle" class="text-xs text-slate-300 mt-0.5">勾选进度自动保存在当前浏览器，点击数据源标签可直达官网或复制检索关键词</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <div id="checklistProgressText" class="text-xs font-semibold tabular-nums">已完成 0 / 0 项 (0%)</div>
+              <div class="w-36 h-2 bg-white/20 rounded-full overflow-hidden mt-1">
+                <div id="checklistProgressBar" class="h-full bg-teal-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <button id="resetChecklistBtn" type="button" class="shrink-0 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-medium text-white transition cursor-pointer">
+              重置本期勾选
+            </button>
+          </div>
+        </div>
+
+        <div id="checklistGroups" class="divide-y divide-slate-100 p-4 sm:p-5 space-y-5">
+          <!-- JS 动态渲染 4 个分组 -->
+        </div>
+      </div>
+
+      <!-- 快讯区小标题 -->
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <h2 class="text-sm font-semibold text-slate-800 flex items-center gap-2">
+          <span id="topicNewsTitle">专题快讯</span>
+          <span id="topicNewsBadge" class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-medium">同步 fetch_data.py 分类</span>
+        </h2>
+      </div>
+    </section>
+
     <!-- 资讯列表 -->
     <section aria-label="金融与时政资讯列表">
       <div id="newsList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -169,7 +222,7 @@
   <!-- 底部合规说明 -->
   <footer class="bg-white border-t border-slate-200 mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p>页面演示数据仅供展示，不构成投资建议。接入生产环境后可点击右上角“导入 JSON”加载 `fetch_data.py` 输出文件。</p>
+      <p>页面演示数据仅供展示，不构成投资建议。部署到 GitHub Pages / Vercel 后将自动尝试读取 <code>data/latest_data.json</code>，无文件时回退演示数据。</p>
       <p class="shrink-0">MVP 架构：akshare · yfinance · feedparser · GitHub Actions</p>
     </div>
   </footer>
@@ -190,9 +243,14 @@
         <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500" id="modalMeta"></div>
         <p id="modalSummary" class="text-sm text-slate-700 leading-relaxed bg-slate-50 rounded-lg p-3 border border-slate-100"></p>
         <div class="rounded-lg border border-dashed border-slate-300 bg-slate-50/70 p-3 text-xs text-slate-600 space-y-1">
-          <p class="font-medium text-slate-700">原文链接占位说明</p>
+          <p class="font-medium text-slate-700">原文链接说明</p>
           <p id="modalUrl" class="font-mono text-[11px] break-all text-slate-500"></p>
-          <p class="text-[11px] text-amber-700 pt-1">提示：当前为 MVP 演示数据，接入真实后端抓取后将跳转至来源网站原文。页面演示数据仅供展示，不构成投资建议。</p>
+          <div id="modalExternalWrap" class="pt-1 hidden">
+            <a id="modalExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-blue-700 hover:underline font-medium">
+              在新标签页打开原文 ↗
+            </a>
+          </div>
+          <p class="text-[11px] text-amber-700 pt-1">提示：页面演示数据仅供展示，不构成投资建议。</p>
         </div>
       </div>
       <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
@@ -205,6 +263,250 @@
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg bg-slate-900 text-white text-xs font-medium shadow-lg transition-opacity"></div>
 
   <script>
+    // 专题跟踪清单配置（「铀与核电」与「半导体材料」各自独立持久化进度）
+    const TOPIC_CONFIG = {
+      "铀与核电": {
+        storageKey: "market_mvp_uranium_checklist_v1",
+        title: "天然铀与核电跟踪清单",
+        newsTitle: "核电与铀矿快讯",
+        quotesTitle: "铀与核电核心跟踪标的",
+        quotesSubtitle: "CCJ · URA · URNM · U-UN.TO · 1164.HK",
+        headerGradient: "from-teal-900 to-slate-900",
+        progressBarClass: "bg-teal-400",
+        accentBorder: "border-teal-200",
+        accentBg: "bg-teal-50/40",
+        checkboxClass: "text-teal-600 focus:ring-teal-500",
+        badgeClass: "bg-teal-50 text-teal-700 border-teal-200",
+        tabActive: "bg-teal-700 text-white shadow-sm",
+        tabInactive: "bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100",
+        groups: [
+          {
+            groupId: "weekly",
+            title: "每周必做",
+            badgeClass: "bg-teal-50 text-teal-800 border-teal-200",
+            items: [
+              {
+                id: "u-w-1",
+                title: "核对国际现货铀价（Spot Price）走势",
+                detail: "查看 Trading Economics 或 Numerco 报价；记录本周涨跌幅，观察是否跌破或突破关键整数关口（如80/90/100美元）。",
+                sources: [
+                  { label: "Numerco 报价", url: "https://numerco.com/dashboard/" },
+                  { label: "复制：Trading Economics Uranium", copyText: "Trading Economics Uranium spot price" }
+                ]
+              },
+              {
+                id: "u-w-2",
+                title: "检查 SPUT 基金折溢价率与实物买盘",
+                detail: "查看 Sprott Physical Uranium Trust (U.UN) 官网每日数据；重点看是否转为溢价（Premium）并增发新股扫货，这是现货逼空的核心催化剂。",
+                sources: [
+                  { label: "Sprott U.UN 官网", url: "https://sprott.com/investment-strategies/exchange-listed-products/physical-commodity-funds/uranium/" }
+                ]
+              },
+              {
+                id: "u-w-3",
+                title: "对照海外龙头股价与 A/H 股联动",
+                detail: "看美股 Cameco (CCJ)、铀矿 ETF (URA / URNM) 及港股中广核矿业周线走势；判断中国铀业波动是受海外板块情绪拖累，还是自身筹码/基本面独立变化。",
+                sources: [
+                  { label: "复制：CCJ URA URNM 1164.HK", copyText: "CCJ URA URNM U-UN.TO 1164.HK" }
+                ]
+              }
+            ]
+          },
+          {
+            groupId: "monthly",
+            title: "每月必做（约30分钟）",
+            badgeClass: "bg-blue-50 text-blue-800 border-blue-200",
+            items: [
+              {
+                id: "u-m-1",
+                title: "更新国际长协铀价（Long-Term Price）",
+                detail: "每月底关注 UxC / TradeTech 公开摘要或券商有色/公用事业研报引用数据；对比现货与长协价差：长协价中枢稳步上移，才是业绩基本盘最硬的支撑。",
+                sources: [
+                  { label: "UxC 官网", url: "https://www.uxc.com/" },
+                  { label: "复制：TradeTech uranium long-term", copyText: "TradeTech uranium long-term price" }
+                ]
+              },
+              {
+                id: "u-m-2",
+                title: "查阅 CNEA 国际天然铀价格预测指数",
+                detail: "关注中国核能行业协会（CNEA）官网或公众号月度发布；重点看行业协会对未来 3 个月供需格局和价格区间的定调。",
+                sources: [
+                  { label: "CNEA 中国核能行业协会", url: "https://www.china-nea.cn/" },
+                  { label: "复制：CNEA天然铀价格预测指数", copyText: "CNEA 国际天然铀价格预测指数" }
+                ]
+              }
+            ]
+          },
+          {
+            groupId: "quarterly",
+            title: "每季度必做（财报季）",
+            badgeClass: "bg-violet-50 text-violet-800 border-violet-200",
+            items: [
+              {
+                id: "u-q-1",
+                title: "精读哈原工（Kazatomprom）与 Cameco 季报",
+                detail: "核对两大巨头的年度产量指引是否下调、硫酸等辅料瓶颈是否缓解；记录其当季平均实现售价（Average Realized Price）的环比变化。",
+                sources: [
+                  { label: "复制：Kazatomprom quarterly update", copyText: "Kazatomprom production guidance sulfuric acid" },
+                  { label: "复制：Cameco quarterly earnings", copyText: "Cameco average realized price quarterly" }
+                ]
+              },
+              {
+                id: "u-q-2",
+                title: "复盘中国铀业财报与估值分位",
+                detail: "核对单季营收、扣非净利润增速及毛利率变化，验证长协定价的盈利兑现度；结合最新盈利预测重新计算动态 PE，评估当前所处的估值区间。",
+                sources: [
+                  { label: "复制：中国铀业 财报 扣非净利润", copyText: "中国铀业 季报 扣非净利润 毛利率" }
+                ]
+              }
+            ]
+          },
+          {
+            groupId: "event",
+            title: "不定期事件触发",
+            badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
+            items: [
+              {
+                id: "u-e-1",
+                title: "跟踪国内外核电审批与 AI 核电协议",
+                detail: "记录国务院常务会议新核准的核电机组数量；关注欧美科技巨头（微软、亚马逊、Meta 等）新签署的核电锁量协议（PPA）。",
+                sources: [
+                  { label: "复制：国务院常务会议 核电核准", copyText: "国务院常务会议 核电项目 核准" },
+                  { label: "复制：Big Tech nuclear PPA", copyText: "Microsoft Amazon Meta nuclear PPA" }
+                ]
+              },
+              {
+                id: "u-e-2",
+                title: "监控产铀国地缘与供应链突发风险",
+                detail: "留意哈萨克斯坦、尼日尔、纳米比亚的税收政策、政局变动或矿山停产公告；关注美俄浓缩铀贸易限制及替代供应链的最新进展。",
+                sources: [
+                  { label: "复制：Kazakhstan Niger uranium tax", copyText: "Kazakhstan Niger Namibia uranium supply tax" },
+                  { label: "复制：US Russia enriched uranium ban", copyText: "US Russia enriched uranium waiver supply" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "半导体材料": {
+        storageKey: "market_mvp_semi_materials_checklist_v1",
+        title: "半导体材料跟踪清单",
+        newsTitle: "半导体材料快讯",
+        quotesTitle: "",
+        quotesSubtitle: "",
+        headerGradient: "from-cyan-900 to-slate-900",
+        progressBarClass: "bg-cyan-400",
+        accentBorder: "border-cyan-200",
+        accentBg: "bg-cyan-50/40",
+        checkboxClass: "text-cyan-600 focus:ring-cyan-500",
+        badgeClass: "bg-cyan-50 text-cyan-800 border-cyan-200",
+        tabActive: "bg-cyan-700 text-white shadow-sm",
+        tabInactive: "bg-cyan-50 text-cyan-800 border border-cyan-200 hover:bg-cyan-100",
+        groups: [
+          {
+            groupId: "weekly",
+            title: "每周必做",
+            badgeClass: "bg-cyan-50 text-cyan-800 border-cyan-200",
+            items: [
+              {
+                id: "s-w-1",
+                title: "核对半导体材料板块联动与个股筹码异动",
+                detail: "对照半导体材料 ETF 及同行（鼎龙股份、彤程新材、上海新阳）周线走势；留意大宗交易、融资余额变化，判断波动是板块情绪共振还是个股独立走弱。",
+                sources: [
+                  { label: "复制：半导体材料ETF 鼎龙 彤程 新阳", copyText: "半导体材料 ETF 鼎龙股份 彤程新材 上海新阳" }
+                ]
+              },
+              {
+                id: "s-w-2",
+                title: "速览深交所“互动易”与公司公告",
+                detail: "重点筛选管理层关于 ArF/KrF 光刻胶出货稳定性、新客户验证的回复；第一时间排查大股东、高管减持计划或解禁公告（历史上对短期情绪压制明显）。",
+                sources: [
+                  { label: "复制：互动易 ArF KrF 光刻胶 减持", copyText: "深交所 互动易 ArF KrF 光刻胶 客户验证 减持" }
+                ]
+              }
+            ]
+          },
+          {
+            groupId: "monthly",
+            title: "每月必做（约30分钟）",
+            badgeClass: "bg-blue-50 text-blue-800 border-blue-200",
+            items: [
+              {
+                id: "s-m-1",
+                title: "跟踪下游晶圆厂稼动率与扩产动态",
+                detail: "关注中芯国际、华虹、国内存储大厂的产能利用率与资本开支新闻；晶圆厂稼动率提升直接拉动前驱体和电子特气等刚需耗材的出货量。",
+                sources: [
+                  { label: "复制：中芯国际 华虹 产能利用率 资本开支", copyText: "中芯国际 华虹 存储大厂 稼动率 资本开支" }
+                ]
+              },
+              {
+                id: "s-m-2",
+                title: "核对电子特气价格与产能爬坡进度",
+                detail: "关注三氟化氮（NF3）、磷烷/砷烷等核心特气的市场报价趋势；跟踪乌兰察布等基地的新增产能释放节奏，警惕行业扩产引发的价格战。",
+                sources: [
+                  { label: "复制：三氟化氮 NF3 磷烷 砷烷 报价", copyText: "三氟化氮 NF3 磷烷 砷烷 电子特气 价格 乌兰察布" }
+                ]
+              }
+            ]
+          },
+          {
+            groupId: "quarterly",
+            title: "每季度必做（财报季）",
+            badgeClass: "bg-violet-50 text-violet-800 border-violet-200",
+            items: [
+              {
+                id: "s-q-1",
+                title: "拆解“前驱体 + 特气”基本盘盈利质量",
+                detail: "核对先进前驱体营收与毛利增速（能否持续维持 20%+ 的高增长）；对比扣非净利润增速与营收增速，确认高毛利产品占比是否在持续提升。",
+                sources: [
+                  { label: "复制：前驱体 电子特气 毛利率 扣非净利润", copyText: "先进前驱体 营收增速 毛利率 扣非净利润" }
+                ]
+              },
+              {
+                id: "s-q-2",
+                title: "验收光刻胶从“验证”到“放量”的兑现度",
+                detail: "跟踪 ArF 光刻胶 50 吨产线利用率，看销售额能否从千万级迈向亿元级；核对 70 吨 KrF 光刻胶产线完工后的客户订单导入与实际贡献。",
+                sources: [
+                  { label: "复制：ArF 50吨 KrF 70吨 光刻胶 放量", copyText: "ArF 光刻胶 50吨 KrF 70吨 产线利用率 订单" }
+                ]
+              },
+              {
+                id: "s-q-3",
+                title: "复盘存货周转、现金流与估值消化进度",
+                detail: "检查存货是否异常积压、经营现金流净额是否与净利润匹配；结合最新盈利预测重算动态 PE，评估高估值是否正被业绩增速有效消化。",
+                sources: [
+                  { label: "复制：存货周转 经营现金流 动态PE", copyText: "半导体材料 存货周转 经营现金流净额 动态PE" }
+                ]
+              }
+            ]
+          },
+          {
+            groupId: "event",
+            title: "不定期事件触发",
+            badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
+            items: [
+              {
+                id: "s-e-1",
+                title: "监控国内光刻胶同行的竞争格局变化",
+                detail: "重点关注鼎龙股份、彤程新材（北京科华）、上海新阳的 ArF/KrF 订单进展；评估国内高端光刻胶从“独家稀缺”转向“多强竞争”时对估值溢价的稀释。",
+                sources: [
+                  { label: "复制：北京科华 鼎龙 上海新阳 ArF/KrF", copyText: "鼎龙股份 彤程新材 北京科华 上海新阳 ArF KrF 订单" }
+                ]
+              },
+              {
+                id: "s-e-2",
+                title: "跟踪海外出口管制与产业政策催化",
+                detail: "留意美日荷对半导体材料/光刻胶出口限制的升级动向（国产替代强催化剂）；关注国家大基金二期等战略股东的持股动向及半导体材料补贴政策。",
+                sources: [
+                  { label: "复制：美日荷 光刻胶 出口限制 大基金二期", copyText: "美日荷 光刻胶 出口管制 国家大基金二期 半导体材料" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    };
+
     // 示例演示数据（仅供 MVP 展示，不构成投资建议）
     const DEMO_DATA = {
       meta: {
@@ -217,9 +519,75 @@
         { id: "sz", symbol: "399001.SZ", name: "深证成指", market: "A股", price: 10685.40, change: 92.15, change_pct: 0.87 },
         { id: "hsi", symbol: "HSI", name: "恒生指数", market: "港股", price: 19842.60, change: -112.35, change_pct: -0.56 },
         { id: "spx", symbol: "SPX", name: "标普500", market: "美股", price: 5984.25, change: 24.68, change_pct: 0.41 },
-        { id: "ixic", symbol: "IXIC", name: "纳斯达克", market: "美股", price: 19712.80, change: 146.12, change_pct: 0.75 }
+        { id: "ixic", symbol: "IXIC", name: "纳斯达克", market: "美股", price: 19712.80, change: 146.12, change_pct: 0.75 },
+        // 铀与核电示例演示标的（真实数据将由 fetch_data.py 的 yfinance 拉取）
+        { id: "ccj", symbol: "CCJ", name: "Cameco", market: "铀与核电", price: 54.82, change: 1.35, change_pct: 2.52 },
+        { id: "ura", symbol: "URA", name: "Global X 铀矿ETF", market: "铀与核电", price: 29.40, change: 0.48, change_pct: 1.66 },
+        { id: "urnm", symbol: "URNM", name: "Sprott 铀矿ETF", market: "铀与核电", price: 46.15, change: 0.72, change_pct: 1.59 },
+        { id: "uunto", symbol: "U-UN.TO", name: "SPUT 实物铀信托", market: "铀与核电", price: 25.12, change: -0.18, change_pct: -0.71 },
+        { id: "hk1164", symbol: "1164.HK", name: "中广核矿业", market: "铀与核电", price: 1.92, change: 0.04, change_pct: 2.13 }
       ],
       news: [
+        {
+          id: "n-s01",
+          title: "演示快讯：国产 ArF/KrF 光刻胶客户验证稳步推进，关注产线利用率爬坡",
+          summary: "多家半导体材料企业在公开交流中披露高端光刻胶送样及量产稳定性进展。市场重点跟踪从千万级验证向亿元级放量的兑现节奏。",
+          source: "演示快讯 · 半导体材料跟踪",
+          published_at_utc: "2026-12-23T09:10:00Z",
+          market: "半导体材料",
+          sentiment: "偏利好",
+          url: "https://example.com/demo/semi/photoresist-01"
+        },
+        {
+          id: "n-s02",
+          title: "演示快讯：下游晶圆厂稼动率温和回升，前驱体与电子特气需求受关注",
+          summary: "行业新闻显示国内晶圆代工与存储厂产能利用率较前季改善，刚需耗材出货弹性提升。同时需警惕三氟化氮（NF3）等特气扩产带来的报价波动。",
+          source: "演示快讯 · Google News RSS 示例",
+          published_at_utc: "2026-12-23T07:55:00Z",
+          market: "半导体材料",
+          sentiment: "中性",
+          url: "https://example.com/demo/semi/gas-precursor-02"
+        },
+        {
+          id: "n-s03",
+          title: "演示快讯：海外半导体材料出口限制传闻再起，国产替代逻辑受市场热议",
+          summary: "海外政策预期波动引发投资者对高端材料供应链安全与大基金二期动向的高度关注。机构提醒短期板块情绪波动加大，需结合财报与估值分位审慎评估。",
+          source: "演示快讯 · 行业政策跟踪",
+          published_at_utc: "2026-12-23T05:15:00Z",
+          market: "半导体材料",
+          sentiment: "偏利空",
+          url: "https://example.com/demo/semi/export-control-03"
+        },
+        {
+          id: "n-u01",
+          title: "演示快讯：国际现货铀价围绕90美元整数关口震荡整理，长协报价保持坚挺",
+          summary: "行业报价摘要显示，年末公用事业长协询盘保持活跃，但现货市场短期成交偏清淡。分析师建议同步跟踪 SPUT 折溢价率变化以判断实物买盘启动时点。",
+          source: "演示快讯 · 铀与核电跟踪",
+          published_at_utc: "2026-12-23T09:05:00Z",
+          market: "铀与核电",
+          sentiment: "中性",
+          url: "https://example.com/demo/uranium/spot-90"
+        },
+        {
+          id: "n-u02",
+          title: "演示快讯：海外科技巨头数据中心核电长期购电协议（PPA）持续推进",
+          summary: "随着算力基础设施耗电需求快速攀升，欧美多家云厂商延续对核电基荷电源的锁量合作探索。市场普遍将其视为核电产业链中长期需求的重要支撑。",
+          source: "演示快讯 · Google News RSS 示例",
+          published_at_utc: "2026-12-23T08:10:00Z",
+          market: "铀与核电",
+          sentiment: "偏利好",
+          url: "https://example.com/demo/uranium/nuclear-ppa"
+        },
+        {
+          id: "n-u03",
+          title: "演示快讯：产铀国辅料供应与运输通道扰动仍是市场关注焦点",
+          summary: "机构研报提示，哈萨克斯坦硫酸供应及非洲矿山物流节奏的变化可能继续影响全球天然铀边际供给弹性。建议在季度财报中重点核对两大龙头产量指引。",
+          source: "演示快讯 · 行业公告跟踪",
+          published_at_utc: "2026-12-23T06:40:00Z",
+          market: "铀与核电",
+          sentiment: "偏利空",
+          url: "https://example.com/demo/uranium/supply-risk"
+        },
         {
           id: "n-001",
           title: "央行开展公开市场逆回购操作，年末流动性保持合理充裕",
@@ -339,44 +707,45 @@
           market: "宏观/时政",
           sentiment: "偏利好",
           url: "https://example.com/demo/macro/trade-012"
-        },
-        {
-          id: "n-013",
-          title: "新能源车产业链上游碳酸锂价格震荡企稳，供需关系再平衡",
-          summary: "伴随部分高成本产能主动检修及下游排产预期平稳，锂盐现货报价跌势放缓。券商研报认为行业底部区间正在逐步明朗，但反转仍需观察产能出清力度。",
-          source: "演示快讯 · 东方财富风格",
-          published_at_utc: "2026-12-23T01:15:00Z",
-          market: "A股",
-          sentiment: "中性",
-          url: "https://example.com/demo/a-share/lithium-013"
-        },
-        {
-          id: "n-014",
-          title: "港股新股市场年末发行节奏温和回暖，多宗科技项目递表",
-          summary: "近期多家人工智能应用及硬科技企业向港交所提交上市申请，国际基石投资者参与意愿较上半年有所提升。机构预计明年新股融资规模有望稳步修复。",
-          source: "演示快讯 · 阿思达克风格",
-          published_at_utc: "2026-12-23T00:40:00Z",
-          market: "港股",
-          sentiment: "偏利好",
-          url: "https://example.com/demo/hk/ipo-014"
         }
       ]
     };
 
-    const MARKETS = ["全部", "A股", "港股", "美股", "宏观/时政"];
+    const MARKETS = ["全部", "A股", "港股", "美股", "宏观/时政", "铀与核电", "半导体材料"];
     const SENTIMENTS = ["全部情绪", "偏利好", "中性", "偏利空"];
+
+    function loadChecklistState(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveChecklistState(storageKey, obj) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(obj));
+      } catch {
+        // 沙盒/隐私模式忽略持久化异常
+      }
+    }
 
     const state = {
       data: structuredClone(DEMO_DATA),
+      dataOrigin: "demo",
       market: "全部",
       sentiment: "全部情绪",
       search: "",
       sort: "latest",
-      tz: "local", // 'local' | 'utc'
-      colorMode: "cn" // 'cn' = 红涨绿跌, 'us' = 绿涨红跌
+      tz: "local",
+      colorMode: "cn",
+      checkedByTopic: {
+        "铀与核电": loadChecklistState(TOPIC_CONFIG["铀与核电"].storageKey),
+        "半导体材料": loadChecklistState(TOPIC_CONFIG["半导体材料"].storageKey)
+      }
     };
 
-    // 工具函数：HTML 转义
     function escapeHtml(str) {
       return String(str ?? "")
         .replace(/&/g, "&amp;")
@@ -386,7 +755,6 @@
         .replace(/'/g, "&#39;");
     }
 
-    // 格式化时间
     function formatTime(isoStr, mode = state.tz) {
       const date = new Date(isoStr);
       if (Number.isNaN(date.getTime())) return isoStr || "--";
@@ -397,20 +765,14 @@
       return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
     }
 
-    // 涨跌颜色类
     function getTrendClasses(val) {
       const isPos = Number(val) >= 0;
       if (state.colorMode === "cn") {
-        return isPos
-          ? { text: "text-rose-600", bg: "bg-rose-50", border: "border-rose-200", arrow: "▲" }
-          : { text: "text-emerald-600", bg: "bg-emerald-50", border: "border-emerald-200", arrow: "▼" };
+        return isPos ? { text: "text-rose-600", arrow: "▲" } : { text: "text-emerald-600", arrow: "▼" };
       }
-      return isPos
-        ? { text: "text-emerald-600", bg: "bg-emerald-50", border: "border-emerald-200", arrow: "▲" }
-        : { text: "text-rose-600", bg: "bg-rose-50", border: "border-rose-200", arrow: "▼" };
+      return isPos ? { text: "text-emerald-600", arrow: "▲" } : { text: "text-rose-600", arrow: "▼" };
     }
 
-    // 情绪标签样式
     function getSentimentBadgeClass(sentiment) {
       if (sentiment === "偏利好") {
         return state.colorMode === "cn"
@@ -425,13 +787,14 @@
       return "bg-slate-100 text-slate-600 border-slate-200";
     }
 
-    // 市场标签样式
     function getMarketBadgeClass(market) {
       switch (market) {
         case "A股": return "bg-blue-50 text-blue-700 border-blue-200";
         case "港股": return "bg-violet-50 text-violet-700 border-violet-200";
         case "美股": return "bg-indigo-50 text-indigo-700 border-indigo-200";
         case "宏观/时政": return "bg-amber-50 text-amber-800 border-amber-200";
+        case "铀与核电": return "bg-teal-50 text-teal-800 border-teal-200";
+        case "半导体材料": return "bg-cyan-50 text-cyan-800 border-cyan-200";
         default: return "bg-slate-100 text-slate-700 border-slate-200";
       }
     }
@@ -444,14 +807,46 @@
       window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 2600);
     }
 
-    // 渲染顶部指数栏
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(`已复制检索词：${text}`),
+          () => fallbackCopy(text)
+        );
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(`已复制检索词：${text}`);
+      } catch {
+        showToast(`请手动搜索：${text}`);
+      }
+      document.body.removeChild(ta);
+    }
+
     function renderIndices() {
       const grid = document.getElementById("indexGrid");
       const updated = document.getElementById("indexUpdatedAt");
+      const badge = document.getElementById("indexLabelBadge");
       const metaTime = state.data.meta?.generated_at_utc;
-      updated.textContent = `${state.data.meta?.is_demo ? "演示快照" : "数据快照"}：${formatTime(metaTime)}`;
+      const isDemo = state.data.meta?.is_demo !== false;
+      updated.textContent = `${isDemo ? "演示快照" : "数据快照"}：${formatTime(metaTime)}`;
+      badge.textContent = isDemo ? "示例演示数据" : "自动抓取数据";
 
-      grid.innerHTML = (state.data.indices || []).map(idx => {
+      const mainIndices = (state.data.indices || []).filter(i => !TOPIC_CONFIG[i.market]);
+      const toShow = mainIndices.length > 0 ? mainIndices : (state.data.indices || []).slice(0, 5);
+
+      grid.innerHTML = toShow.map(idx => {
         const trend = getTrendClasses(idx.change_pct);
         const sign = Number(idx.change_pct) >= 0 ? "+" : "";
         const isActive = state.market === idx.market;
@@ -475,7 +870,7 @@
             <div class="text-lg font-bold tabular-nums tracking-tight">${Number(idx.price).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
             <div class="mt-1 flex items-center justify-between text-xs font-medium tabular-nums">
               <span class="${isActive ? (Number(idx.change_pct) >= 0 ? "text-rose-300" : "text-emerald-300") : trend.text}">
-                ${trend.arrow} ${sign}${Number(idx.change).toFixed(2)} (${sign}${Number(idx.change_pct).toFixed(2)}%)
+                ${trend.arrow} ${sign}${Number(idx.change ?? 0).toFixed(2)} (${sign}${Number(idx.change_pct ?? 0).toFixed(2)}%)
               </span>
               <span class="text-[10px] ${isActive ? "text-slate-300" : "text-slate-400"}">${escapeHtml(idx.symbol)}</span>
             </div>
@@ -492,28 +887,32 @@
       });
     }
 
-    // 渲染市场分类 Tab
     function renderMarketTabs() {
       const container = document.getElementById("marketTabs");
       const allNews = state.data.news || [];
       container.innerHTML = MARKETS.map(m => {
         const count = m === "全部" ? allNews.length : allNews.filter(i => i.market === m).length;
         const active = state.market === m;
+        const cfg = TOPIC_CONFIG[m];
+        let btnClass;
+        if (cfg) {
+          btnClass = active ? cfg.tabActive : cfg.tabInactive;
+        } else {
+          btnClass = active
+            ? "bg-slate-900 text-white shadow-sm"
+            : "bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900";
+        }
         return `
           <button
             type="button"
             role="tab"
             aria-selected="${active}"
             data-market="${escapeHtml(m)}"
-            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition inline-flex items-center gap-1.5 cursor-pointer ${
-              active
-                ? "bg-slate-900 text-white shadow-sm"
-                : "bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900"
-            }"
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition inline-flex items-center gap-1.5 cursor-pointer ${btnClass}"
           >
             <span>${escapeHtml(m)}</span>
             <span class="text-[11px] px-1.5 py-0.2 rounded-full tabular-nums ${
-              active ? "bg-white/20 text-white" : "bg-white text-slate-500"
+              active ? "bg-white/20 text-white" : "bg-white text-slate-600"
             }">${count}</span>
           </button>
         `;
@@ -527,7 +926,6 @@
       });
     }
 
-    // 渲染情绪筛选胶囊
     function renderSentimentFilters() {
       const container = document.getElementById("sentimentFilters");
       container.innerHTML = SENTIMENTS.map(s => {
@@ -553,7 +951,132 @@
       });
     }
 
-    // 获取过滤并排序后的新闻列表
+    function renderTopicChecklist() {
+      const sec = document.getElementById("topicChecklistSection");
+      const cfg = TOPIC_CONFIG[state.market];
+      sec.classList.toggle("hidden", !cfg);
+      if (!cfg) return;
+
+      const checkedMap = state.checkedByTopic[state.market] || (state.checkedByTopic[state.market] = {});
+
+      // 更新标题与配色
+      const header = document.getElementById("checklistHeader");
+      header.className = `px-5 py-4 bg-gradient-to-r ${cfg.headerGradient} text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3`;
+      document.getElementById("checklistTitle").textContent = cfg.title;
+      document.getElementById("topicNewsTitle").textContent = cfg.newsTitle;
+      const newsBadge = document.getElementById("topicNewsBadge");
+      newsBadge.className = `px-2 py-0.5 rounded border text-[11px] font-medium ${cfg.badgeClass}`;
+      document.getElementById("checklistProgressBar").className = `h-full ${cfg.progressBarClass} rounded-full transition-all duration-300`;
+
+      // 渲染关联标的（如果 data.indices 中有该专题标的）
+      const qList = (state.data.indices || []).filter(i => i.market === state.market);
+      const qWrap = document.getElementById("topicQuotesWrap");
+      if (qList.length > 0) {
+        qWrap.classList.remove("hidden");
+        document.getElementById("topicQuotesTitle").textContent = cfg.quotesTitle || `${state.market}核心跟踪标的`;
+        document.getElementById("topicQuotesSubtitle").textContent = cfg.quotesSubtitle || "";
+        document.getElementById("topicQuotesBadge").textContent = state.data.meta?.is_demo !== false ? "示例演示数据" : "自动抓取数据";
+        document.getElementById("topicQuotesGrid").innerHTML = qList.map(idx => {
+          const trend = getTrendClasses(idx.change_pct);
+          const sign = Number(idx.change_pct) >= 0 ? "+" : "";
+          return `
+            <div class="p-3 rounded-lg border border-slate-200 bg-slate-50/60">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(idx.name)}</span>
+                <span class="text-[10px] font-mono text-slate-500">${escapeHtml(idx.symbol)}</span>
+              </div>
+              <div class="text-base font-bold text-slate-900 tabular-nums mt-1">${Number(idx.price).toFixed(2)}</div>
+              <div class="text-xs font-medium tabular-nums mt-0.5 ${trend.text}">
+                ${trend.arrow} ${sign}${Number(idx.change ?? 0).toFixed(2)} (${sign}${Number(idx.change_pct ?? 0).toFixed(2)}%)
+              </div>
+            </div>
+          `;
+        }).join("");
+      } else {
+        qWrap.classList.add("hidden");
+      }
+
+      // 渲染进度条与清单分组
+      const totalItems = cfg.groups.reduce((sum, g) => sum + g.items.length, 0);
+      const checkedCount = cfg.groups.reduce(
+        (sum, g) => sum + g.items.filter(it => Boolean(checkedMap[it.id])).length,
+        0
+      );
+      const pct = totalItems > 0 ? Math.round((checkedCount / totalItems) * 100) : 0;
+      document.getElementById("checklistProgressText").textContent = `已完成 ${checkedCount} / ${totalItems} 项 (${pct}%)`;
+      document.getElementById("checklistProgressBar").style.width = `${pct}%`;
+
+      const groupsEl = document.getElementById("checklistGroups");
+      groupsEl.innerHTML = cfg.groups.map(group => {
+        const gDone = group.items.filter(it => Boolean(checkedMap[it.id])).length;
+        return `
+          <div class="pt-4 first:pt-0 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold border ${group.badgeClass}">
+                ${escapeHtml(group.title)}
+              </span>
+              <span class="text-xs text-slate-500 tabular-nums">${gDone} / ${group.items.length}</span>
+            </div>
+            <div class="space-y-2.5">
+              ${group.items.map(item => {
+                const isDone = Boolean(checkedMap[item.id]);
+                const sourcesHtml = (item.sources || []).map(src => {
+                  if (src.url) {
+                    return `<a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white border border-slate-200 hover:border-slate-400 hover:text-slate-900 text-[11px] text-slate-600 transition">
+                      <span>${escapeHtml(src.label)}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>`;
+                  }
+                  return `<button type="button" data-copy-kw="${escapeHtml(src.copyText)}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-[11px] text-slate-600 transition cursor-pointer" title="点击复制关键词用于搜索">
+                    <span>${escapeHtml(src.label)}</span>
+                  </button>`;
+                }).join("");
+                return `
+                  <div class="rounded-xl border p-3.5 transition ${isDone ? `${cfg.accentBg} ${cfg.accentBorder}` : "bg-white border-slate-200 hover:border-slate-300"}">
+                    <div class="flex items-start gap-3">
+                      <input
+                        type="checkbox"
+                        id="chk-${escapeHtml(item.id)}"
+                        data-check-id="${escapeHtml(item.id)}"
+                        ${isDone ? "checked" : ""}
+                        class="mt-0.5 w-4 h-4 rounded border-slate-300 ${cfg.checkboxClass} cursor-pointer shrink-0"
+                      />
+                      <div class="flex-1 min-w-0 space-y-1.5">
+                        <label for="chk-${escapeHtml(item.id)}" class="block text-sm font-semibold cursor-pointer ${isDone ? "line-through text-slate-400" : "text-slate-900"}">
+                          ${escapeHtml(item.title)}
+                        </label>
+                        <p class="text-xs sm:text-[13px] leading-relaxed ${isDone ? "text-slate-400" : "text-slate-600"}">
+                          ${escapeHtml(item.detail)}
+                        </p>
+                        <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                          ${sourcesHtml}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      groupsEl.querySelectorAll("[data-check-id]").forEach(chk => {
+        chk.addEventListener("change", () => {
+          const id = chk.getAttribute("data-check-id");
+          checkedMap[id] = chk.checked;
+          saveChecklistState(cfg.storageKey, checkedMap);
+          renderTopicChecklist();
+        });
+      });
+
+      groupsEl.querySelectorAll("[data-copy-kw]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          copyText(btn.getAttribute("data-copy-kw"));
+        });
+      });
+    }
+
     function getFilteredNews() {
       const q = state.search.trim().toLowerCase();
       const filtered = (state.data.news || []).filter(item => {
@@ -579,7 +1102,6 @@
       });
     }
 
-    // 渲染资讯列表与统计
     function renderNews() {
       const list = document.getElementById("newsList");
       const empty = document.getElementById("emptyState");
@@ -656,7 +1178,6 @@
       });
     }
 
-    // 打开原文详情弹窗
     function openModal(item) {
       document.getElementById("modalBadges").innerHTML = `
         <span class="px-2 py-0.5 rounded-md text-xs font-medium border ${getMarketBadgeClass(item.market)}">${escapeHtml(item.market)}</span>
@@ -672,6 +1193,17 @@
       `;
       document.getElementById("modalSummary").textContent = item.summary;
       document.getElementById("modalUrl").textContent = item.url || "（暂未提供原文 URL）";
+
+      const extWrap = document.getElementById("modalExternalWrap");
+      const extLink = document.getElementById("modalExternalLink");
+      const isRealUrl = item.url && /^https?:\/\//.test(item.url) && !item.url.includes("example.com/demo/");
+      if (isRealUrl) {
+        extLink.href = item.url;
+        extWrap.classList.remove("hidden");
+      } else {
+        extWrap.classList.add("hidden");
+      }
+
       document.getElementById("detailModal").classList.remove("hidden");
     }
 
@@ -685,6 +1217,9 @@
       if (isDemo) {
         badge.className = "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 border border-amber-300";
         badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>当前数据源：示例演示数据`;
+      } else if (state.dataOrigin === "auto") {
+        badge.className = "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 border border-emerald-300";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>当前数据源：data/latest_data.json`;
       } else {
         badge.className = "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 border border-emerald-300";
         badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>当前数据源：已导入 JSON 文件`;
@@ -696,7 +1231,28 @@
       renderIndices();
       renderMarketTabs();
       renderSentimentFilters();
+      renderTopicChecklist();
       renderNews();
+    }
+
+    // 优雅降级：若部署在网站同目录下存在 data/latest_data.json 则自动加载，失败则保留演示数据
+    async function tryLoadLiveData() {
+      try {
+        if (!/^https?:$/.test(window.location.protocol)) return;
+        const resp = await fetch("./data/latest_data.json", { cache: "no-store" });
+        if (!resp.ok) return;
+        const parsed = await resp.json();
+        if (!Array.isArray(parsed.indices) || !Array.isArray(parsed.news)) return;
+        state.data = {
+          meta: { ...(parsed.meta || {}), is_demo: Boolean(parsed.meta?.is_demo) },
+          indices: parsed.indices,
+          news: parsed.news
+        };
+        state.dataOrigin = "auto";
+        renderAll();
+      } catch {
+        // 本地/预览无 data/latest_data.json 时静默回退演示数据
+      }
     }
 
     // 事件绑定
@@ -729,6 +1285,15 @@
       renderAll();
     });
 
+    document.getElementById("resetChecklistBtn").addEventListener("click", () => {
+      const cfg = TOPIC_CONFIG[state.market];
+      if (!cfg) return;
+      state.checkedByTopic[state.market] = {};
+      saveChecklistState(cfg.storageKey, {});
+      renderTopicChecklist();
+      showToast(`已重置「${state.market}」本期勾选状态`);
+    });
+
     document.querySelectorAll(".tz-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         state.tz = btn.getAttribute("data-tz");
@@ -739,6 +1304,7 @@
             : "tz-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer";
         });
         renderIndices();
+        renderTopicChecklist();
         renderNews();
       });
     });
@@ -747,6 +1313,7 @@
       state.colorMode = state.colorMode === "cn" ? "us" : "cn";
       document.getElementById("colorModeLabel").textContent = state.colorMode === "cn" ? "红涨绿跌" : "绿涨红跌";
       renderIndices();
+      renderTopicChecklist();
       renderNews();
       showToast(`已切换为「${state.colorMode === "cn" ? "红涨绿跌" : "绿涨红跌"}」配色`);
     });
@@ -760,7 +1327,6 @@
       if (e.key === "Escape") closeModal();
     });
 
-    // 支持导入后端 fetch_data.py 生成的 JSON 文件
     document.getElementById("jsonImportInput").addEventListener("change", e => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -772,15 +1338,13 @@
             throw new Error("JSON 缺少 indices 或 news 数组");
           }
           state.data = {
-            meta: {
-              ...(parsed.meta || {}),
-              is_demo: Boolean(parsed.meta?.is_demo)
-            },
+            meta: { ...(parsed.meta || {}), is_demo: Boolean(parsed.meta?.is_demo) },
             indices: parsed.indices,
             news: parsed.news
           };
+          state.dataOrigin = "import";
           renderAll();
-          showToast(`成功导入 ${parsed.news.length} 条快讯与 ${parsed.indices.length} 个指数`);
+          showToast(`成功导入 ${parsed.news.length} 条快讯与 ${parsed.indices.length} 个行情条目`);
         } catch (err) {
           showToast(`JSON 解析失败：${err.message}`);
         } finally {
@@ -790,8 +1354,9 @@
       reader.readAsText(file, "utf-8");
     });
 
-    // 初始化渲染
+    // 初始化渲染并尝试自动加载同目录 JSON
     renderAll();
+    tryLoadLiveData();
   </script>
 </body>
 </html>
