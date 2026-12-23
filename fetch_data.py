@@ -6,7 +6,8 @@
 数据源（全部免费）：
 - A股 / 港股指数与快讯：akshare（兼容 1.20.x 新旧接口名与常见列名差异）
 - 美股主要指数：yfinance
-- 时政与财经 RSS：feedparser（CNBC、BBC、Google News RSS 中英文订阅源）
+- 铀与核电关联标的（可选，单源异常隔离）：yfinance（CCJ、URA、URNM、U-UN.TO、1164.HK）
+- 时政与财经 RSS：feedparser（CNBC、BBC、Google News RSS 中英文订阅源，含「铀与核电」及「半导体材料」专属订阅）
 
 特性：
 - 统一 UTC ISO-8601 时间戳
@@ -32,7 +33,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any, Callable, Optional
-from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
+from urllib.parse import parse_qsl, quote, urlencode, urlparse, urlunparse
 
 # 日志配置
 logging.basicConfig(
@@ -41,6 +42,15 @@ logging.basicConfig(
     datefmt="%Y-%m-%d %H:%M:%S",
 )
 logger = logging.getLogger("market_news_fetcher")
+
+
+def _google_news_rss(query: str, lang: str = "zh") -> str:
+    """构造 Google News RSS 关键词订阅 URL。"""
+    encoded = quote(query)
+    if lang == "zh":
+        return f"https://news.google.com/rss/search?q={encoded}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
+    return f"https://news.google.com/rss/search?q={encoded}&hl=en-US&gl=US&ceid=US:en"
+
 
 # RSS 订阅源配置（可按需增删）
 RSS_FEEDS: list[dict[str, str]] = [
@@ -56,13 +66,36 @@ RSS_FEEDS: list[dict[str, str]] = [
     },
     {
         "name": "Google News 中文（A股/港股）",
-        "url": "https://news.google.com/rss/search?q=A%E8%82%A1+OR+%E6%B8%AF%E8%82%A1+OR+%E6%81%92%E7%94%9F%E6%8C%87%E6%95%B0&hl=zh-CN&gl=CN&ceid=CN:zh-Hans",
+        "url": _google_news_rss("A股 OR 港股 OR 恒生指数", "zh"),
         "market": "A股",
     },
     {
         "name": "Google News 英文（Fed/US Stocks）",
-        "url": "https://news.google.com/rss/search?q=Federal+Reserve+OR+S%26P+500+OR+Nasdaq&hl=en-US&gl=US&ceid=US:en",
+        "url": _google_news_rss("Federal Reserve OR S&P 500 OR Nasdaq", "en"),
         "market": "美股",
+    },
+    {
+        "name": "Google News 中文（铀与核电）",
+        "url": _google_news_rss("天然铀 OR 核电审批 OR 中国铀业 OR 中广核矿业", "zh"),
+        "market": "铀与核电",
+    },
+    {
+        "name": "Google News 英文（Uranium & Nuclear）",
+        "url": _google_news_rss('uranium OR Cameco OR Kazatomprom OR "Sprott Physical Uranium" OR "nuclear PPA"', "en"),
+        "market": "铀与核电",
+    },
+    {
+        "name": "Google News 中文（半导体材料）",
+        "url": _google_news_rss(
+            "光刻胶 OR ArF OR KrF OR 前驱体 OR 电子特气 OR 三氟化氮 OR 鼎龙股份 OR 彤程新材 OR 上海新阳 OR 中芯国际 OR 华虹 OR 大基金二期",
+            "zh",
+        ),
+        "market": "半导体材料",
+    },
+    {
+        "name": "Google News 英文（Semiconductor Materials）",
+        "url": _google_news_rss('photoresist OR "semiconductor materials" OR "electronic specialty gas" OR NF3', "en"),
+        "market": "半导体材料",
     },
 ]
 
@@ -77,6 +110,13 @@ TRACKING_PARAMS = {
     "gclid",
     "ref",
 }
+
+URANIUM_KEYWORDS = ("天然铀", "铀矿", "中国铀业", "中广核矿业", "核电", "核能", "uranium", "cameco", "kazatomprom")
+SEMI_KEYWORDS = (
+    "光刻胶", "arf", "krf", "前驱体", "电子特气", "三氟化氮", "nf3",
+    "鼎龙股份", "彤程新材", "北京科华", "上海新阳", "中芯国际", "华虹", "大基金二期",
+    "photoresist", "semiconductor materials", "electronic specialty gas",
+)
 
 
 def retry_call(
@@ -103,9 +143,7 @@ def retry_call(
 
 def safe_float(value: Any) -> Optional[float]:
     """安全将值转换为浮点数；遇到 None、空串、'-'、NaN、Inf 时返回 None。"""
-    if value is None:
-        return None
-    if isinstance(value, bool):
+    if value is None or isinstance(value, bool):
         return None
     if isinstance(value, str):
         cleaned = value.strip().replace(",", "").replace("%", "")
@@ -141,15 +179,6 @@ def find_col_name(df: Any, candidates: list[str]) -> Optional[str]:
     return None
 
 
-def get_ak_func(ak_module: Any, names: tuple[str, ...]) -> tuple[Optional[str], Optional[Callable[..., Any]]]:
-    """按优先级查找 akshare 可用函数名，兼容新旧版本更名。"""
-    for name in names:
-        fn = getattr(ak_module, name, None)
-        if callable(fn):
-            return name, fn
-    return None, None
-
-
 def call_ak_with_compat(
     ak_module: Any,
     names: tuple[str, ...],
@@ -170,7 +199,6 @@ def call_ak_with_compat(
                 continue
             except Exception as exc:
                 last_err = exc
-                # 当前函数本身报更名或不可用错误时，继续尝试下一个候选名
                 break
     raise last_err if last_err else AttributeError(f"未找到可用 akshare 接口: {names}")
 
@@ -194,7 +222,6 @@ def to_utc_iso(raw_ts: Any, assume_tz_offset_hours: int = 0) -> str:
         return raw_ts.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     text = str(raw_ts).strip()
-    # 尝试 RFC 2822（RSS 常见格式）
     try:
         dt = parsedate_to_datetime(text)
         if dt.tzinfo is None:
@@ -203,7 +230,6 @@ def to_utc_iso(raw_ts: Any, assume_tz_offset_hours: int = 0) -> str:
     except Exception:
         pass
 
-    # 尝试 ISO 或常见中文接口格式 YYYY-MM-DD HH:MM:SS
     for fmt in ("%Y-%m-%dT%H:%M:%SZ", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
         try:
             dt = datetime.strptime(text, fmt).replace(
@@ -246,10 +272,22 @@ def strip_html(text: str) -> str:
     return re.sub(r"<[^>]+>", "", text or "").replace("&nbsp;", " ").strip()
 
 
+def classify_market(title: str, summary: str, default_market: str = "A股") -> str:
+    """根据关键词自动将快讯归类到「铀与核电」或「半导体材料」，否则保留默认分类。"""
+    combined = f"{title} {summary}".lower()
+    if any(k in combined for k in URANIUM_KEYWORDS):
+        return "铀与核电"
+    if any(k in combined for k in SEMI_KEYWORDS):
+        return "半导体材料"
+    if default_market == "A股" and ("港股" in title or "恒生" in title):
+        return "港股"
+    return default_market
+
+
 def classify_sentiment_fallback(text: str) -> str:
     """无 LLM Key 时的轻量规则情绪打标（仅作演示兜底）。"""
-    pos_words = ("上涨", "利好", "净流入", "增长", "回暖", "突破", "创新高", "增持", "rally", "surge", "gain", "beat")
-    neg_words = ("下跌", "利空", "净流出", "回落", "承压", "下调", "预警", "风险", "drop", "fall", "plunge", "miss")
+    pos_words = ("上涨", "利好", "净流入", "增长", "回暖", "突破", "创新高", "增持", "核准", "签约", "放量", "rally", "surge", "gain", "beat")
+    neg_words = ("下跌", "利空", "净流出", "回落", "承压", "下调", "预警", "风险", "停产", "制裁", "限制", "减持", "价格战", "drop", "fall", "plunge", "miss")
     t = text.lower()
     pos_score = sum(1 for w in pos_words if w in t)
     neg_score = sum(1 for w in neg_words if w in t)
@@ -278,9 +316,10 @@ def enrich_with_llm(item: dict[str, Any]) -> dict[str, Any]:
 
     base_url = os.getenv("LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")
     model = os.getenv("LLM_MODEL", "gpt-4o-mini")
+    valid_markets = ("A股", "港股", "美股", "宏观/时政", "铀与核电", "半导体材料")
     prompt = (
         "请用简体中文对以下财经/时政新闻输出 JSON："
-        '{"summary": "不超过2句的客观摘要", "sentiment": "偏利好|中性|偏利空", "market": "A股|港股|美股|宏观/时政"}\n'
+        '{"summary": "不超过2句的客观摘要", "sentiment": "偏利好|中性|偏利空", "market": "A股|港股|美股|宏观/时政|铀与核电|半导体材料"}\n'
         f"标题：{item['title']}\n正文片段：{item['summary'][:800]}"
     )
     payload = {
@@ -306,7 +345,7 @@ def enrich_with_llm(item: dict[str, Any]) -> dict[str, Any]:
             item["summary"] = content["summary"].strip()
         if content.get("sentiment") in ("偏利好", "中性", "偏利空"):
             item["sentiment"] = content["sentiment"]
-        if content.get("market") in ("A股", "港股", "美股", "宏观/时政"):
+        if content.get("market") in valid_markets:
             item["market"] = content["market"]
     except Exception as exc:
         logger.warning("[LLM] 调用失败，回退规则打标: %s", exc)
@@ -357,7 +396,6 @@ def fetch_cn_hk_indices() -> list[dict[str, Any]]:
         }
         code_series = df[code_col].astype(str).str.strip()
         for code, (symbol, name, idx_id) in targets.items():
-            # 兼容 "000001" 或 "sh000001"/"000001.SH" 形式
             matched = df[(code_series == code) | (code_series.str.endswith(code))]
             if not matched.empty:
                 parsed = _parse_index_row(matched.iloc[0], idx_id, symbol, name, "A股")
@@ -429,7 +467,8 @@ def fetch_cn_hk_news(limit: int = 12) -> list[dict[str, Any]]:
             pub_time = pick_col(row, ["发布时间", "时间", "time", "datetime", "published_at"], "")
             raw_time = f"{pub_date} {pub_time}".strip() if (pub_date and str(pub_date) not in str(pub_time)) else str(pub_time or pub_date)
             url = str(pick_col(row, ["链接", "url", "link", "原文链接"], "") or "")
-            market = "港股" if ("港股" in title or "恒生" in title) else "A股"
+            market = classify_market(title, summary, default_market="A股")
+
             items.append(
                 {
                     "title": title,
@@ -448,19 +487,14 @@ def fetch_cn_hk_news(limit: int = 12) -> list[dict[str, Any]]:
 
 
 # -------------------------
-# 2. 美股指数（yfinance）
+# 2. 美股指数与铀/核电跟踪标的（yfinance）
 # -------------------------
-def fetch_us_indices() -> list[dict[str, Any]]:
-    """使用 yfinance 拉取标普500与纳斯达克综合指数。"""
+def _fetch_yfinance_targets(targets: list[tuple[str, str, str, str, str]]) -> list[dict[str, Any]]:
+    """通用 yfinance 行情拉取函数（单标的异常隔离 + NaN 安全过滤）。"""
     import yfinance as yf  # type: ignore
 
-    targets = [
-        ("spx", "^GSPC", "SPX", "标普500"),
-        ("ixic", "^IXIC", "IXIC", "纳斯达克"),
-    ]
     results: list[dict[str, Any]] = []
-
-    for idx_id, ticker, symbol, name in targets:
+    for idx_id, ticker, symbol, name, market in targets:
         def _fetch_one(tk: str = ticker) -> tuple[float, float, float]:
             hist = yf.Ticker(tk).history(period="5d")
             if hist is None or hist.empty:
@@ -483,7 +517,7 @@ def fetch_us_indices() -> list[dict[str, Any]]:
                     "id": idx_id,
                     "symbol": symbol,
                     "name": name,
-                    "market": "美股",
+                    "market": market,
                     "price": round(price, 2),
                     "change": round(change, 2),
                     "change_pct": round(pct, 2),
@@ -494,18 +528,41 @@ def fetch_us_indices() -> list[dict[str, Any]]:
     return results
 
 
+def fetch_us_indices() -> list[dict[str, Any]]:
+    """拉取标普500与纳斯达克综合指数。"""
+    return _fetch_yfinance_targets(
+        [
+            ("spx", "^GSPC", "SPX", "标普500", "美股"),
+            ("ixic", "^IXIC", "IXIC", "纳斯达克", "美股"),
+        ]
+    )
+
+
+def fetch_uranium_quotes() -> list[dict[str, Any]]:
+    """可选拉取「铀与核电」核心跟踪标的（单源失败不影响整体）。"""
+    return _fetch_yfinance_targets(
+        [
+            ("ccj", "CCJ", "CCJ", "Cameco", "铀与核电"),
+            ("ura", "URA", "URA", "Global X 铀矿ETF", "铀与核电"),
+            ("urnm", "URNM", "URNM", "Sprott 铀矿ETF", "铀与核电"),
+            ("uunto", "U-UN.TO", "U-UN.TO", "SPUT 实物铀信托", "铀与核电"),
+            ("hk1164", "1164.HK", "1164.HK", "中广核矿业", "铀与核电"),
+        ]
+    )
+
+
 # -------------------------
 # 3. 财经与时政 RSS（feedparser）
 # -------------------------
 def fetch_rss_news(per_feed_limit: int = 8) -> list[dict[str, Any]]:
-    """使用 feedparser 拉取 CNBC / BBC / Google News RSS。"""
+    """使用 feedparser 拉取 CNBC / BBC / Google News RSS（含「铀与核电」和「半导体材料」）。"""
     import feedparser  # type: ignore
 
     items: list[dict[str, Any]] = []
     for feed_cfg in RSS_FEEDS:
         name = feed_cfg["name"]
         url = feed_cfg["url"]
-        market = feed_cfg["market"]
+        default_market = feed_cfg["market"]
         try:
             parsed = retry_call(lambda u=url: feedparser.parse(u), retries=2, label=f"RSS {name}")
             for entry in parsed.entries[:per_feed_limit]:
@@ -516,6 +573,7 @@ def fetch_rss_news(per_feed_limit: int = 8) -> list[dict[str, Any]]:
                 raw_ts = entry.get("published_parsed") or entry.get("published") or entry.get("updated")
                 if not title:
                     continue
+                market = classify_market(title, summary, default_market=default_market)
                 items.append(
                     {
                         "title": title,
@@ -553,7 +611,7 @@ def deduplicate_news(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
 def save_json(path: Path, payload: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    logger.info("已写入 JSON：%s（指数 %d 条，快讯 %d 条）", path, len(payload["indices"]), len(payload["news"]))
+    logger.info("已写入 JSON：%s（行情 %d 条，快讯 %d 条）", path, len(payload["indices"]), len(payload["news"]))
 
 
 def _ensure_indices_table(cur: sqlite3.Cursor) -> None:
@@ -573,7 +631,6 @@ def _ensure_indices_table(cur: sqlite3.Cursor) -> None:
         """
     )
     cols = cur.execute("PRAGMA table_info(indices_snapshots)").fetchall()
-    # PRAGMA table_info 返回: (cid, name, type, notnull, dflt_value, pk)
     needs_migration = any(col[1] in ("price", "change", "change_pct") and col[3] == 1 for col in cols)
     if needs_migration:
         logger.warning("检测到旧版 indices_snapshots 表含 NOT NULL 约束，正在自动迁移为可空字段...")
@@ -669,7 +726,7 @@ def save_sqlite(db_path: Path, indices: list[dict[str, Any]], news: list[dict[st
             )
         conn.commit()
         logger.info(
-            "已更新 SQLite：%s（写入指数 %d 条，跳过空价格 %d 条，处理快讯 %d 条）",
+            "已更新 SQLite：%s（写入行情 %d 条，跳过空价格 %d 条，处理快讯 %d 条）",
             db_path,
             saved_indices,
             skipped_indices,
@@ -688,6 +745,12 @@ def build_demo_payload() -> dict[str, Any]:
         {"id": "hsi", "symbol": "HSI", "name": "恒生指数", "market": "港股", "price": 19842.60, "change": -112.35, "change_pct": -0.56},
         {"id": "spx", "symbol": "SPX", "name": "标普500", "market": "美股", "price": 5984.25, "change": 24.68, "change_pct": 0.41},
         {"id": "ixic", "symbol": "IXIC", "name": "纳斯达克", "market": "美股", "price": 19712.80, "change": 146.12, "change_pct": 0.75},
+        # 铀与核电演示标的
+        {"id": "ccj", "symbol": "CCJ", "name": "Cameco", "market": "铀与核电", "price": 54.82, "change": 1.35, "change_pct": 2.52},
+        {"id": "ura", "symbol": "URA", "name": "Global X 铀矿ETF", "market": "铀与核电", "price": 29.40, "change": 0.48, "change_pct": 1.66},
+        {"id": "urnm", "symbol": "URNM", "name": "Sprott 铀矿ETF", "market": "铀与核电", "price": 46.15, "change": 0.72, "change_pct": 1.59},
+        {"id": "uunto", "symbol": "U-UN.TO", "name": "SPUT 实物铀信托", "market": "铀与核电", "price": 25.12, "change": -0.18, "change_pct": -0.71},
+        {"id": "hk1164", "symbol": "1164.HK", "name": "中广核矿业", "market": "铀与核电", "price": 1.92, "change": 0.04, "change_pct": 2.13},
         # 故意放入一条空价格/NaN 测试记录，验证安全清洗与 SQLite 不报错
         {"id": "bad", "symbol": "TEST.NULL", "name": "空值测试指数", "market": "美股", "price": None, "change": float("nan"), "change_pct": None},
     ]
@@ -724,6 +787,38 @@ def build_demo_payload() -> dict[str, Any]:
             "market": "宏观/时政",
             "url": "https://example.com/demo/4",
         },
+        {
+            "title": "演示数据：国内核电新机组核准预期升温，关注天然铀长协价中枢",
+            "summary": "机构跟踪显示全球核电建设与 AI 数据中心锁电协议推进顺利，长协需求保持稳健。",
+            "source": "演示数据 · Google News 中文（铀与核电）",
+            "published_at_utc": ts,
+            "market": classify_market("国内核电新机组核准预期升温，关注天然铀长协价中枢", ""),
+            "url": "https://example.com/demo/uranium-1",
+        },
+        {
+            "title": "演示数据：Cameco and Kazatomprom supply guidance watched closely",
+            "summary": "Market participants monitor sulfuric acid bottlenecks and SPUT premium/discount levels for spot uranium catalysts.",
+            "source": "演示数据 · Google News 英文（Uranium & Nuclear）",
+            "published_at_utc": ts,
+            "market": classify_market("Cameco and Kazatomprom supply guidance watched closely", ""),
+            "url": "https://example.com/demo/uranium-2",
+        },
+        {
+            "title": "演示数据：国产 ArF/KrF 光刻胶验证放量及电子特气 NF3 报价跟踪",
+            "summary": "关注中芯国际、华虹稼动率回升对前驱体和三氟化氮出货的拉动，警惕扩产引发价格战。",
+            "source": "演示数据 · Google News 中文（半导体材料）",
+            "published_at_utc": ts,
+            "market": classify_market("国产 ArF/KrF 光刻胶验证放量及电子特气 NF3 报价跟踪", ""),
+            "url": "https://example.com/demo/semi-1",
+        },
+        {
+            "title": "演示数据：Global photoresist and electronic specialty gas supply updates",
+            "summary": "Semiconductor materials makers monitor export controls and wafer fab utilization trends.",
+            "source": "演示数据 · Google News 英文（Semiconductor Materials）",
+            "published_at_utc": ts,
+            "market": classify_market("Global photoresist and electronic specialty gas supply updates", ""),
+            "url": "https://example.com/demo/semi-2",
+        },
         # 故意放入一条重复 URL（带跟踪参数）以验证去重逻辑
         {
             "title": "央行开展逆回购操作维护年末流动性合理充裕",
@@ -735,7 +830,6 @@ def build_demo_payload() -> dict[str, Any]:
         },
     ]
     news = deduplicate_news([enrich_with_llm(item) for item in raw_news])
-    # JSON 输出也过滤掉 price 为 None 的异常指数行
     clean_indices = [idx for idx in indices if safe_float(idx.get("price")) is not None]
     return {
         "meta": {
@@ -759,12 +853,8 @@ def main() -> None:
     if args.demo:
         payload = build_demo_payload()
     else:
-        raw_indices = fetch_cn_hk_indices() + fetch_us_indices()
-        indices = [
-            idx
-            for idx in raw_indices
-            if safe_float(idx.get("price")) is not None
-        ]
+        raw_indices = fetch_cn_hk_indices() + fetch_us_indices() + fetch_uranium_quotes()
+        indices = [idx for idx in raw_indices if safe_float(idx.get("price")) is not None]
         raw_news = fetch_cn_hk_news() + fetch_rss_news()
         news = deduplicate_news([enrich_with_llm(item) for item in raw_news])
         payload = {
