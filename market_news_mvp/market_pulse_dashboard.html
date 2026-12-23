@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>全球市场行情与金融时政快讯（MVP 演示原型）</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+  <!-- 顶部合规提示条 -->
+  <div class="bg-amber-50 border-b border-amber-200 text-amber-900 text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/>
+        </svg>
+        <span>合规提示：页面演示数据仅供展示，不构成投资建议。</span>
+      </div>
+      <span id="dataSourceBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 border border-amber-300">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+        当前数据源：示例演示数据
+      </span>
+    </div>
+  </div>
+
+  <!-- 主导航栏 -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight">三地市场快讯聚合看板</h1>
+          <p class="text-xs text-slate-500">A股 · 港股 · 美股 · 宏观时政 MVP</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- 涨跌配色切换 -->
+        <button id="colorModeToggle" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition cursor-pointer" title="切换涨跌配色习惯">
+          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/>
+          </svg>
+          <span id="colorModeLabel">红涨绿跌</span>
+        </button>
+
+        <!-- 时区切换 -->
+        <div class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs font-medium">
+          <button type="button" data-tz="local" class="tz-btn px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition cursor-pointer">本地时间</button>
+          <button type="button" data-tz="utc" class="tz-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer">UTC</button>
+        </div>
+
+        <!-- 导入 JSON 数据 -->
+        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5"/>
+          </svg>
+          <span>导入 JSON</span>
+          <input id="jsonImportInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
+
+    <!-- 顶部指数概览栏 -->
+    <section aria-label="主要市场指数概览">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <h2 class="text-sm font-semibold text-slate-800">代表性市场指数</h2>
+          <span class="px-2 py-0.5 rounded bg-slate-200/80 text-slate-600 text-[11px] font-medium">示例演示数据</span>
+        </div>
+        <span id="indexUpdatedAt" class="text-xs text-slate-500 tabular-nums">演示快照更新：--</span>
+      </div>
+      <div id="indexGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <!-- JS 动态渲染指数卡片 -->
+      </div>
+    </section>
+
+    <!-- 筛选与搜索工具栏 -->
+    <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- 市场/分类切换 -->
+        <div id="marketTabs" class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="市场分类">
+          <!-- JS 动态渲染 -->
+        </div>
+
+        <!-- 搜索框与排序 -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <div class="relative flex-1 sm:w-64">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/>
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="搜索标题、摘要、来源或关键词..."
+              class="w-full pl-9 pr-8 py-2 text-sm rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-400 transition"
+            />
+            <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer" title="清空搜索">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+          <select id="sortSelect" class="py-2 px-3 text-sm rounded-lg border border-slate-200 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900/10 cursor-pointer">
+            <option value="latest">按发布时间最新</option>
+            <option value="sentiment_pos">优先展示偏利好</option>
+            <option value="sentiment_neg">优先展示偏利空</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 情绪筛选 + 实时统计摘要 -->
+      <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-medium text-slate-500">情绪倾向：</span>
+          <div id="sentimentFilters" class="flex flex-wrap items-center gap-1.5">
+            <!-- JS 动态渲染 -->
+          </div>
+        </div>
+        <div id="statsSummary" class="flex flex-wrap items-center gap-3 text-xs text-slate-600 tabular-nums">
+          <!-- JS 动态渲染 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 资讯列表 -->
+    <section aria-label="金融与时政资讯列表">
+      <div id="newsList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- JS 动态渲染资讯卡片 -->
+      </div>
+      <div id="emptyState" class="hidden bg-white rounded-xl border border-slate-200 p-12 text-center">
+        <svg class="w-10 h-10 text-slate-300 mx-auto mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m5.231 13.481L15 17.25m-4.5-15H5.625c-.621 0-1.125.504-1.125 1.125v16.5c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/>
+        </svg>
+        <p class="text-sm font-medium text-slate-700">未找到符合条件的快讯</p>
+        <p class="text-xs text-slate-500 mt-1">尝试更换关键词，或重置市场与情绪筛选条件。</p>
+        <button id="resetFiltersBtn" type="button" class="mt-4 px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800 transition cursor-pointer">
+          重置全部筛选
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部合规说明 -->
+  <footer class="bg-white border-t border-slate-200 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>页面演示数据仅供展示，不构成投资建议。接入生产环境后可点击右上角“导入 JSON”加载 `fetch_data.py` 输出文件。</p>
+      <p class="shrink-0">MVP 架构：akshare · yfinance · feedparser · GitHub Actions</p>
+    </div>
+  </footer>
+
+  <!-- 详情/原文链接占位弹窗 -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-start justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2" id="modalBadges"></div>
+        <button id="closeModalBtn" type="button" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg hover:bg-slate-100 transition cursor-pointer" aria-label="关闭弹窗">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-3">
+        <h3 id="modalTitle" class="text-base sm:text-lg font-bold text-slate-900 leading-snug"></h3>
+        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500" id="modalMeta"></div>
+        <p id="modalSummary" class="text-sm text-slate-700 leading-relaxed bg-slate-50 rounded-lg p-3 border border-slate-100"></p>
+        <div class="rounded-lg border border-dashed border-slate-300 bg-slate-50/70 p-3 text-xs text-slate-600 space-y-1">
+          <p class="font-medium text-slate-700">原文链接占位说明</p>
+          <p id="modalUrl" class="font-mono text-[11px] break-all text-slate-500"></p>
+          <p class="text-[11px] text-amber-700 pt-1">提示：当前为 MVP 演示数据，接入真实后端抓取后将跳转至来源网站原文。页面演示数据仅供展示，不构成投资建议。</p>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
+        <button id="closeModalFooterBtn" type="button" class="px-4 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800 transition cursor-pointer">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg bg-slate-900 text-white text-xs font-medium shadow-lg transition-opacity"></div>
+
+  <script>
+    // 示例演示数据（仅供 MVP 展示，不构成投资建议）
+    const DEMO_DATA = {
+      meta: {
+        is_demo: true,
+        label: "示例演示数据",
+        generated_at_utc: "2026-12-23T09:15:00Z"
+      },
+      indices: [
+        { id: "sh", symbol: "000001.SH", name: "上证指数", market: "A股", price: 3342.18, change: 18.42, change_pct: 0.55 },
+        { id: "sz", symbol: "399001.SZ", name: "深证成指", market: "A股", price: 10685.40, change: 92.15, change_pct: 0.87 },
+        { id: "hsi", symbol: "HSI", name: "恒生指数", market: "港股", price: 19842.60, change: -112.35, change_pct: -0.56 },
+        { id: "spx", symbol: "SPX", name: "标普500", market: "美股", price: 5984.25, change: 24.68, change_pct: 0.41 },
+        { id: "ixic", symbol: "IXIC", name: "纳斯达克", market: "美股", price: 19712.80, change: 146.12, change_pct: 0.75 }
+      ],
+      news: [
+        {
+          id: "n-001",
+          title: "央行开展公开市场逆回购操作，年末流动性保持合理充裕",
+          summary: "中国人民银行今日通过逆回购操作向市场净投放短期流动性，以平滑跨年资金面波动。机构分析认为，资金利率维持低位运行有助于稳定权益与债券市场预期。",
+          source: "演示快讯 · 财联社风格",
+          published_at_utc: "2026-12-23T08:50:00Z",
+          market: "A股",
+          sentiment: "偏利好",
+          url: "https://example.com/demo/a-share/liquidity-001"
+        },
+        {
+          id: "n-002",
+          title: "A股半导体与先进封装板块早盘活跃，多只个股成交额居前",
+          summary: "受下游算力需求回暖及国产设备验证进度加快带动，半导体板块资金净流入明显。部分龙头企业提示短期估值波动风险，建议关注季报订单兑现节奏。",
+          source: "演示快讯 · 证券时报风格",
+          published_at_utc: "2026-12-23T08:30:00Z",
+          market: "A股",
+          sentiment: "偏利好",
+          url: "https://example.com/demo/a-share/semiconductor-002"
+        },
+        {
+          id: "n-003",
+          title: "部分传统消费品企业披露四季度渠道去库存进展",
+          summary: "多家食品饮料上市公司在投资者交流会上表示，年末终端动销呈现温和分化，经销商备货态度偏谨慎。市场预期行业利润弹性或需等待明年一季度需求数据验证。",
+          source: "演示快讯 · 上海证券报风格",
+          published_at_utc: "2026-12-23T07:45:00Z",
+          market: "A股",
+          sentiment: "中性",
+          url: "https://example.com/demo/a-share/consumer-003"
+        },
+        {
+          id: "n-004",
+          title: "沪深港通南向资金单日小幅净买入，聚焦高股息金融股",
+          summary: "港股通渠道今日延续资金净流入态势，国有大型银行及公用事业板块获得持续增持。分析指出，年末配置型资金更看重稳定现金流与分红确定性。",
+          source: "演示快讯 · 港交所风格",
+          published_at_utc: "2026-12-23T07:20:00Z",
+          market: "港股",
+          sentiment: "偏利好",
+          url: "https://example.com/demo/hk/southbound-004"
+        },
+        {
+          id: "n-005",
+          title: "恒生科技指数午后震荡走弱，互联网权重股小幅回调",
+          summary: "受海外利率预期反复及部分资金获利了结影响，港股大型科技股午后承压回落。市场正密切关注主要平台企业后续回购计划与业绩指引变化。",
+          source: "演示快讯 · 经济通风格",
+          published_at_utc: "2026-12-23T06:55:00Z",
+          market: "港股",
+          sentiment: "偏利空",
+          url: "https://example.com/demo/hk/hstech-005"
+        },
+        {
+          id: "n-006",
+          title: "港股多只创新药企公布海外授权合作进展",
+          summary: "本周多家港股生物科技公司披露与跨国药企的临床管线合作备忘录，首付款及里程碑金额备受关注。行业人士提示，后续临床数据读出仍是关键催化剂。",
+          source: "演示快讯 · 信报风格",
+          published_at_utc: "2026-12-23T06:10:00Z",
+          market: "港股",
+          sentiment: "中性",
+          url: "https://example.com/demo/hk/biotech-006"
+        },
+        {
+          id: "n-007",
+          title: "美股科技权重股领涨大盘，人工智能资本开支预期保持强劲",
+          summary: "云服务与芯片龙头股盘前及早盘表现活跃，投资者对数据中心基础设施投资周期维持乐观。部分机构提醒，年末交易量偏清淡可能放大日内波动。",
+          source: "演示快讯 · CNBC RSS 示例",
+          published_at_utc: "2026-12-23T05:40:00Z",
+          market: "美股",
+          sentiment: "偏利好",
+          url: "https://example.com/demo/us/tech-rally-007"
+        },
+        {
+          id: "n-008",
+          title: "美国10年期国债收益率小幅上行，利率敏感型板块承压",
+          summary: "受最新宏观数据好于预期影响，美债长端收益率小幅走高，美元指数同步企稳。公用事业与房地产信托板块在盘中交易中出现小幅回调。",
+          source: "演示快讯 · Reuters/RSS 示例",
+          published_at_utc: "2026-12-23T04:55:00Z",
+          market: "美股",
+          sentiment: "偏利空",
+          url: "https://example.com/demo/us/treasury-yield-008"
+        },
+        {
+          id: "n-009",
+          title: "美股零售板块迎来假日季销售数据核验窗口",
+          summary: "多项高频消费跟踪指标显示，年末线上促销对可选消费形成一定支撑，但线下客流增速趋于平缓。分析师预计各零售商毛利率表现将呈现显著分化。",
+          source: "演示快讯 · Google News RSS 示例",
+          published_at_utc: "2026-12-23T04:15:00Z",
+          market: "美股",
+          sentiment: "中性",
+          url: "https://example.com/demo/us/retail-009"
+        },
+        {
+          id: "n-010",
+          title: "主要央行年内货币政策会议落幕，市场重估明年降息路径",
+          summary: "近期全球多家央行在政策声明中强调数据依赖原则，对通胀回落斜率保持审慎观察。利率期货隐含预期显示，明年宽松节奏可能较此前市场定价更为渐进。",
+          source: "演示快讯 · BBC Business 示例",
+          published_at_utc: "2026-12-23T03:30:00Z",
+          market: "宏观/时政",
+          sentiment: "中性",
+          url: "https://example.com/demo/macro/central-banks-010"
+        },
+        {
+          id: "n-011",
+          title: "国际航运与能源贸易通道动态引发大宗商品市场关注",
+          summary: "地缘局势阶段性反复导致部分航线绕行成本与保险费用居高不下，原油及集运指数日内波动加剧。供应链跟踪机构预计短期运价仍存在支撑。",
+          source: "演示快讯 · 宏观RSS 示例",
+          published_at_utc: "2026-12-23T02:45:00Z",
+          market: "宏观/时政",
+          sentiment: "偏利空",
+          url: "https://example.com/demo/macro/shipping-011"
+        },
+        {
+          id: "n-012",
+          title: "多边经贸磋商释放阶段性积极信号，外贸企业预期改善",
+          summary: "最新发布的政策吹风会信息显示，跨境贸易便利化与关税协调机制有望继续推进。出口导向型制造业及航运物流板块对此反应较为正面。",
+          source: "演示快讯 · Google News 中文示例",
+          published_at_utc: "2026-12-23T01:50:00Z",
+          market: "宏观/时政",
+          sentiment: "偏利好",
+          url: "https://example.com/demo/macro/trade-012"
+        },
+        {
+          id: "n-013",
+          title: "新能源车产业链上游碳酸锂价格震荡企稳，供需关系再平衡",
+          summary: "伴随部分高成本产能主动检修及下游排产预期平稳，锂盐现货报价跌势放缓。券商研报认为行业底部区间正在逐步明朗，但反转仍需观察产能出清力度。",
+          source: "演示快讯 · 东方财富风格",
+          published_at_utc: "2026-12-23T01:15:00Z",
+          market: "A股",
+          sentiment: "中性",
+          url: "https://example.com/demo/a-share/lithium-013"
+        },
+        {
+          id: "n-014",
+          title: "港股新股市场年末发行节奏温和回暖，多宗科技项目递表",
+          summary: "近期多家人工智能应用及硬科技企业向港交所提交上市申请，国际基石投资者参与意愿较上半年有所提升。机构预计明年新股融资规模有望稳步修复。",
+          source: "演示快讯 · 阿思达克风格",
+          published_at_utc: "2026-12-23T00:40:00Z",
+          market: "港股",
+          sentiment: "偏利好",
+          url: "https://example.com/demo/hk/ipo-014"
+        }
+      ]
+    };
+
+    const MARKETS = ["全部", "A股", "港股", "美股", "宏观/时政"];
+    const SENTIMENTS = ["全部情绪", "偏利好", "中性", "偏利空"];
+
+    const state = {
+      data: structuredClone(DEMO_DATA),
+      market: "全部",
+      sentiment: "全部情绪",
+      search: "",
+      sort: "latest",
+      tz: "local", // 'local' | 'utc'
+      colorMode: "cn" // 'cn' = 红涨绿跌, 'us' = 绿涨红跌
+    };
+
+    // 工具函数：HTML 转义
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // 格式化时间
+    function formatTime(isoStr, mode = state.tz) {
+      const date = new Date(isoStr);
+      if (Number.isNaN(date.getTime())) return isoStr || "--";
+      const pad = n => String(n).padStart(2, "0");
+      if (mode === "utc") {
+        return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())} ${pad(date.getUTCHours())}:${pad(date.getUTCMinutes())} UTC`;
+      }
+      return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    }
+
+    // 涨跌颜色类
+    function getTrendClasses(val) {
+      const isPos = Number(val) >= 0;
+      if (state.colorMode === "cn") {
+        return isPos
+          ? { text: "text-rose-600", bg: "bg-rose-50", border: "border-rose-200", arrow: "▲" }
+          : { text: "text-emerald-600", bg: "bg-emerald-50", border: "border-emerald-200", arrow: "▼" };
+      }
+      return isPos
+        ? { text: "text-emerald-600", bg: "bg-emerald-50", border: "border-emerald-200", arrow: "▲" }
+        : { text: "text-rose-600", bg: "bg-rose-50", border: "border-rose-200", arrow: "▼" };
+    }
+
+    // 情绪标签样式
+    function getSentimentBadgeClass(sentiment) {
+      if (sentiment === "偏利好") {
+        return state.colorMode === "cn"
+          ? "bg-rose-50 text-rose-700 border-rose-200"
+          : "bg-emerald-50 text-emerald-700 border-emerald-200";
+      }
+      if (sentiment === "偏利空") {
+        return state.colorMode === "cn"
+          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+          : "bg-rose-50 text-rose-700 border-rose-200";
+      }
+      return "bg-slate-100 text-slate-600 border-slate-200";
+    }
+
+    // 市场标签样式
+    function getMarketBadgeClass(market) {
+      switch (market) {
+        case "A股": return "bg-blue-50 text-blue-700 border-blue-200";
+        case "港股": return "bg-violet-50 text-violet-700 border-violet-200";
+        case "美股": return "bg-indigo-50 text-indigo-700 border-indigo-200";
+        case "宏观/时政": return "bg-amber-50 text-amber-800 border-amber-200";
+        default: return "bg-slate-100 text-slate-700 border-slate-200";
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 2600);
+    }
+
+    // 渲染顶部指数栏
+    function renderIndices() {
+      const grid = document.getElementById("indexGrid");
+      const updated = document.getElementById("indexUpdatedAt");
+      const metaTime = state.data.meta?.generated_at_utc;
+      updated.textContent = `${state.data.meta?.is_demo ? "演示快照" : "数据快照"}：${formatTime(metaTime)}`;
+
+      grid.innerHTML = (state.data.indices || []).map(idx => {
+        const trend = getTrendClasses(idx.change_pct);
+        const sign = Number(idx.change_pct) >= 0 ? "+" : "";
+        const isActive = state.market === idx.market;
+        return `
+          <button
+            type="button"
+            data-index-market="${escapeHtml(idx.market)}"
+            class="text-left p-3.5 rounded-xl border transition cursor-pointer ${
+              isActive
+                ? "bg-slate-900 border-slate-900 text-white shadow-md"
+                : "bg-white border-slate-200 hover:border-slate-300 hover:shadow-sm text-slate-900"
+            }"
+            title="点击筛选 ${escapeHtml(idx.market)} 资讯"
+          >
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-semibold truncate">${escapeHtml(idx.name)}</span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded font-medium ${
+                isActive ? "bg-white/15 text-slate-100" : "bg-slate-100 text-slate-500"
+              }">${escapeHtml(idx.market)}</span>
+            </div>
+            <div class="text-lg font-bold tabular-nums tracking-tight">${Number(idx.price).toLocaleString("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+            <div class="mt-1 flex items-center justify-between text-xs font-medium tabular-nums">
+              <span class="${isActive ? (Number(idx.change_pct) >= 0 ? "text-rose-300" : "text-emerald-300") : trend.text}">
+                ${trend.arrow} ${sign}${Number(idx.change).toFixed(2)} (${sign}${Number(idx.change_pct).toFixed(2)}%)
+              </span>
+              <span class="text-[10px] ${isActive ? "text-slate-300" : "text-slate-400"}">${escapeHtml(idx.symbol)}</span>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-index-market]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const m = btn.getAttribute("data-index-market");
+          state.market = state.market === m ? "全部" : m;
+          renderAll();
+        });
+      });
+    }
+
+    // 渲染市场分类 Tab
+    function renderMarketTabs() {
+      const container = document.getElementById("marketTabs");
+      const allNews = state.data.news || [];
+      container.innerHTML = MARKETS.map(m => {
+        const count = m === "全部" ? allNews.length : allNews.filter(i => i.market === m).length;
+        const active = state.market === m;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            data-market="${escapeHtml(m)}"
+            class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition inline-flex items-center gap-1.5 cursor-pointer ${
+              active
+                ? "bg-slate-900 text-white shadow-sm"
+                : "bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900"
+            }"
+          >
+            <span>${escapeHtml(m)}</span>
+            <span class="text-[11px] px-1.5 py-0.2 rounded-full tabular-nums ${
+              active ? "bg-white/20 text-white" : "bg-white text-slate-500"
+            }">${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-market]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.market = btn.getAttribute("data-market");
+          renderAll();
+        });
+      });
+    }
+
+    // 渲染情绪筛选胶囊
+    function renderSentimentFilters() {
+      const container = document.getElementById("sentimentFilters");
+      container.innerHTML = SENTIMENTS.map(s => {
+        const active = state.sentiment === s;
+        return `
+          <button
+            type="button"
+            data-sentiment="${escapeHtml(s)}"
+            class="px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${
+              active
+                ? "bg-slate-900 text-white border-slate-900"
+                : "bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+            }"
+          >${escapeHtml(s)}</button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-sentiment]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.sentiment = btn.getAttribute("data-sentiment");
+          renderAll();
+        });
+      });
+    }
+
+    // 获取过滤并排序后的新闻列表
+    function getFilteredNews() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = (state.data.news || []).filter(item => {
+        if (state.market !== "全部" && item.market !== state.market) return false;
+        if (state.sentiment !== "全部情绪" && item.sentiment !== state.sentiment) return false;
+        if (q) {
+          const hay = `${item.title} ${item.summary} ${item.source} ${item.market} ${item.sentiment}`.toLowerCase();
+          return hay.includes(q);
+        }
+        return true;
+      });
+
+      const sentimentScore = { "偏利好": 2, "中性": 1, "偏利空": 0 };
+      return filtered.sort((a, b) => {
+        if (state.sort === "sentiment_pos") {
+          const diff = (sentimentScore[b.sentiment] ?? 1) - (sentimentScore[a.sentiment] ?? 1);
+          if (diff !== 0) return diff;
+        } else if (state.sort === "sentiment_neg") {
+          const diff = (sentimentScore[a.sentiment] ?? 1) - (sentimentScore[b.sentiment] ?? 1);
+          if (diff !== 0) return diff;
+        }
+        return new Date(b.published_at_utc).getTime() - new Date(a.published_at_utc).getTime();
+      });
+    }
+
+    // 渲染资讯列表与统计
+    function renderNews() {
+      const list = document.getElementById("newsList");
+      const empty = document.getElementById("emptyState");
+      const stats = document.getElementById("statsSummary");
+      const items = getFilteredNews();
+
+      const posCount = items.filter(i => i.sentiment === "偏利好").length;
+      const neuCount = items.filter(i => i.sentiment === "中性").length;
+      const negCount = items.filter(i => i.sentiment === "偏利空").length;
+
+      stats.innerHTML = `
+        <span>共 <strong class="text-slate-900">${items.length}</strong> 条快讯</span>
+        <span class="text-slate-300">|</span>
+        <span>偏利好 <strong class="${state.colorMode === "cn" ? "text-rose-600" : "text-emerald-600"}">${posCount}</strong></span>
+        <span>中性 <strong class="text-slate-700">${neuCount}</strong></span>
+        <span>偏利空 <strong class="${state.colorMode === "cn" ? "text-emerald-600" : "text-rose-600"}">${negCount}</strong></span>
+      `;
+
+      if (items.length === 0) {
+        list.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      list.innerHTML = items.map(item => {
+        const primaryTime = formatTime(item.published_at_utc, state.tz);
+        const secondaryTime = formatTime(item.published_at_utc, state.tz === "local" ? "utc" : "local");
+        return `
+          <article class="bg-white rounded-xl border border-slate-200 hover:border-slate-300 hover:shadow-md transition p-4 sm:p-5 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-medium border ${getMarketBadgeClass(item.market)}">${escapeHtml(item.market)}</span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-medium border ${getSentimentBadgeClass(item.sentiment)}">${escapeHtml(item.sentiment)}</span>
+                </div>
+                <span class="text-[11px] text-slate-500 tabular-nums" title="另一时区：${escapeHtml(secondaryTime)}">${escapeHtml(primaryTime)}</span>
+              </div>
+
+              <h3 class="text-sm sm:text-[15px] font-semibold text-slate-900 leading-snug">
+                <button type="button" data-open-id="${escapeHtml(item.id)}" class="text-left hover:text-blue-700 transition cursor-pointer">
+                  ${escapeHtml(item.title)}
+                </button>
+              </h3>
+
+              <p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed line-clamp-2">
+                ${escapeHtml(item.summary)}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+              <span class="text-slate-500 truncate">来源：${escapeHtml(item.source)}</span>
+              <button
+                type="button"
+                data-open-id="${escapeHtml(item.id)}"
+                class="shrink-0 inline-flex items-center gap-1 font-medium text-slate-700 hover:text-blue-700 transition cursor-pointer"
+              >
+                <span>原文链接</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      list.querySelectorAll("[data-open-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-open-id");
+          const item = (state.data.news || []).find(n => n.id === id);
+          if (item) openModal(item);
+        });
+      });
+    }
+
+    // 打开原文详情弹窗
+    function openModal(item) {
+      document.getElementById("modalBadges").innerHTML = `
+        <span class="px-2 py-0.5 rounded-md text-xs font-medium border ${getMarketBadgeClass(item.market)}">${escapeHtml(item.market)}</span>
+        <span class="px-2 py-0.5 rounded-md text-xs font-medium border ${getSentimentBadgeClass(item.sentiment)}">${escapeHtml(item.sentiment)}</span>
+      `;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalMeta").innerHTML = `
+        <span>来源：${escapeHtml(item.source)}</span>
+        <span>·</span>
+        <span class="tabular-nums">UTC：${escapeHtml(formatTime(item.published_at_utc, "utc"))}</span>
+        <span>·</span>
+        <span class="tabular-nums">本地：${escapeHtml(formatTime(item.published_at_utc, "local"))}</span>
+      `;
+      document.getElementById("modalSummary").textContent = item.summary;
+      document.getElementById("modalUrl").textContent = item.url || "（暂未提供原文 URL）";
+      document.getElementById("detailModal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("detailModal").classList.add("hidden");
+    }
+
+    function updateDataSourceBadge() {
+      const badge = document.getElementById("dataSourceBadge");
+      const isDemo = state.data.meta?.is_demo !== false;
+      if (isDemo) {
+        badge.className = "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 border border-amber-300";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>当前数据源：示例演示数据`;
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 border border-emerald-300";
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>当前数据源：已导入 JSON 文件`;
+      }
+    }
+
+    function renderAll() {
+      updateDataSourceBadge();
+      renderIndices();
+      renderMarketTabs();
+      renderSentimentFilters();
+      renderNews();
+    }
+
+    // 事件绑定
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value;
+      document.getElementById("clearSearchBtn").classList.toggle("hidden", !state.search);
+      renderNews();
+    });
+
+    document.getElementById("clearSearchBtn").addEventListener("click", () => {
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      renderNews();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", e => {
+      state.sort = e.target.value;
+      renderNews();
+    });
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      state.market = "全部";
+      state.sentiment = "全部情绪";
+      state.search = "";
+      state.sort = "latest";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      document.getElementById("sortSelect").value = "latest";
+      renderAll();
+    });
+
+    document.querySelectorAll(".tz-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.tz = btn.getAttribute("data-tz");
+        document.querySelectorAll(".tz-btn").forEach(b => {
+          const isActive = b === btn;
+          b.className = isActive
+            ? "tz-btn px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition cursor-pointer"
+            : "tz-btn px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer";
+        });
+        renderIndices();
+        renderNews();
+      });
+    });
+
+    document.getElementById("colorModeToggle").addEventListener("click", () => {
+      state.colorMode = state.colorMode === "cn" ? "us" : "cn";
+      document.getElementById("colorModeLabel").textContent = state.colorMode === "cn" ? "红涨绿跌" : "绿涨红跌";
+      renderIndices();
+      renderNews();
+      showToast(`已切换为「${state.colorMode === "cn" ? "红涨绿跌" : "绿涨红跌"}」配色`);
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    document.getElementById("closeModalFooterBtn").addEventListener("click", closeModal);
+    document.getElementById("detailModal").addEventListener("click", e => {
+      if (e.target.id === "detailModal") closeModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    // 支持导入后端 fetch_data.py 生成的 JSON 文件
+    document.getElementById("jsonImportInput").addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!Array.isArray(parsed.indices) || !Array.isArray(parsed.news)) {
+            throw new Error("JSON 缺少 indices 或 news 数组");
+          }
+          state.data = {
+            meta: {
+              ...(parsed.meta || {}),
+              is_demo: Boolean(parsed.meta?.is_demo)
+            },
+            indices: parsed.indices,
+            news: parsed.news
+          };
+          renderAll();
+          showToast(`成功导入 ${parsed.news.length} 条快讯与 ${parsed.indices.length} 个指数`);
+        } catch (err) {
+          showToast(`JSON 解析失败：${err.message}`);
+        } finally {
+          e.target.value = "";
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    });
+
+    // 初始化渲染
+    renderAll();
+  </script>
+</body>
+</html>

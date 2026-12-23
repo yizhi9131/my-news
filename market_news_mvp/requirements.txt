@@ -1,0 +1,6 @@
+# 三地市场行情与金融时政快讯 MVP 依赖清单
+akshare>=1.14.0
+yfinance>=0.2.40
+feedparser>=6.0.11
+pandas>=2.0.0
+requests>=2.31.0

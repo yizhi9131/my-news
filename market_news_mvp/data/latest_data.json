@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "is_demo": true,
+    "label": "示例演示数据",
+    "generated_at_utc": "2026-12-23T09:30:07Z"
+  },
+  "indices": [
+    {
+      "id": "sh",
+      "symbol": "000001.SH",
+      "name": "上证指数",
+      "market": "A股",
+      "price": 3342.18,
+      "change": 18.42,
+      "change_pct": 0.55
+    },
+    {
+      "id": "sz",
+      "symbol": "399001.SZ",
+      "name": "深证成指",
+      "market": "A股",
+      "price": 10685.4,
+      "change": 92.15,
+      "change_pct": 0.87
+    },
+    {
+      "id": "hsi",
+      "symbol": "HSI",
+      "name": "恒生指数",
+      "market": "港股",
+      "price": 19842.6,
+      "change": -112.35,
+      "change_pct": -0.56
+    },
+    {
+      "id": "spx",
+      "symbol": "SPX",
+      "name": "标普500",
+      "market": "美股",
+      "price": 5984.25,
+      "change": 24.68,
+      "change_pct": 0.41
+    },
+    {
+      "id": "ixic",
+      "symbol": "IXIC",
+      "name": "纳斯达克",
+      "market": "美股",
+      "price": 19712.8,
+      "change": 146.12,
+      "change_pct": 0.75
+    }
+  ],
+  "news": [
+    {
+      "title": "央行开展逆回购操作维护年末流动性合理充裕",
+      "summary": "中国人民银行通过公开市场逆回购净投放短期流动性，平抑跨年资金面波动。市场预期短期资金利率维持平稳。",
+      "source": "演示数据 · 财联社风格",
+      "published_at_utc": "2026-12-23T09:30:07Z",
+      "market": "A股",
+      "url": "https://example.com/demo/1?utm_source=test",
+      "sentiment": "中性",
+      "id": "n-3774b42e80",
+      "dedup_key": "3774b42e80b2e9cc903db9c6"
+    },
+    {
+      "title": "恒生科技指数午后震荡回落，权重股承压",
+      "summary": "受海外利率预期波动影响，港股互联网权重股出现获利了结。投资者关注企业后续回购与业绩指引。",
+      "source": "演示数据 · 港股快讯",
+      "published_at_utc": "2026-12-23T09:30:07Z",
+      "market": "港股",
+      "url": "https://example.com/demo/2",
+      "sentiment": "偏利空",
+      "id": "n-2758d7b58e",
+      "dedup_key": "2758d7b58e6c9ad40ea02ac6"
+    },
+    {
+      "title": "US Tech Stocks Rally on Strong AI Infrastructure Demand",
+      "summary": "Major semiconductor and cloud stocks led the Nasdaq higher during morning trading. Analysts note thinner year-end volume could amplify intraday swings.",
+      "source": "演示数据 · CNBC RSS",
+      "published_at_utc": "2026-12-23T09:30:07Z",
+      "market": "美股",
+      "url": "https://example.com/demo/3",
+      "sentiment": "偏利好",
+      "id": "n-b44f6b240f",
+      "dedup_key": "b44f6b240f99ee9564329315"
+    },
+    {
+      "title": "全球主要央行对明年降息节奏保持审慎表态",
+      "summary": "多份货币政策纪要重申数据依赖原则，市场下调了对短期激进宽松的押注。",
+      "source": "演示数据 · BBC Business",
+      "published_at_utc": "2026-12-23T09:30:07Z",
+      "market": "宏观/时政",
+      "url": "https://example.com/demo/4",
+      "sentiment": "偏利空",
+      "id": "n-53b4f85be2",
+      "dedup_key": "53b4f85be2788d25d9e13c9a"
+    }
+  ]
+}
