@@ -2,7 +2,7 @@
   "meta": {
     "is_demo": false,
     "label": "自动抓取数据",
-    "generated_at_utc": "2026-12-26T09:38:22Z"
+    "generated_at_utc": "2026-12-26T16:09:44Z"
   },
   "indices": [
     {
@@ -71,37 +71,235 @@
   ],
   "news": [
     {
-      "title": "海外台胞参访吉林 感慨大陆汽车产业蝶变",
-      "summary": "【海外台胞参访吉林 感慨大陆汽车产业蝶变】“大陆的新能源汽车产业已经走在世界前沿。”长期在越南生活的台胞陈俊良26日在吉林长春参观后说。由全国台联主办、吉林省台联承办的海外台胞冬季参访团当天在长春开启行程。世界台湾商会联合总会资深顾问陈俊良作为参访团团长，将在接下来一周内，带领来自越南、柬埔寨、泰国等国家的近30...",
+      "title": "沙特称拦截胡塞武装导弹 碎片坠落致2死24伤",
+      "summary": "【沙特称拦截胡塞武装导弹 碎片坠落致2死24伤】沙特阿拉伯民防总局26日发表声明说，也门胡塞武装当天向沙特利雅得省发射的一枚巡航导弹被拦截并摧毁，导弹碎片坠落造成2人死亡、24人受伤。",
       "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-26T09:36:00Z",
+      "published_at_utc": "2026-12-26T16:00:41Z",
       "market": "A股",
       "sentiment": "中性",
-      "url": "https://finance.eastmoney.com/a/202612263965115788.html",
-      "id": "n-4b965891e3",
-      "dedup_key": "4b965891e36cd6060b3e3722"
+      "url": "https://finance.eastmoney.com/a/202612273965142584.html",
+      "id": "n-2998a8031a",
+      "dedup_key": "2998a8031a5eaf1ee9123365"
     },
     {
-      "title": "首轮节日停火结束后俄恢复对乌打击 乌称多地遭袭",
-      "summary": "【首轮节日停火结束后俄恢复对乌打击 乌称多地遭袭】俄罗斯国防部26日通报说，首轮节日停火结束后，俄军继续使用陆基高精度武器对乌方实施打击。乌克兰空军同日发文称，乌境内10处地点遭空袭。",
+      "title": "“中国龙”报告：6G、量子、商业航天与储能 争夺规则定义权",
+      "summary": "【“中国龙”报告：6G、量子、商业航天与储能 争夺规则定义权】全球产业竞争已不止于产品能否打开市场，规则制定主导权正成为新的争夺焦点。21世纪经济研究院与中国银河证券研究院联合推出的《韧性与跃迁·新兴支柱产业“关键一跃”——“中国龙”企业研究报告（2026）》，用八个专题拆解新兴支柱产业与未来产业的全球竞逐格局，...",
       "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-26T09:22:01Z",
+      "published_at_utc": "2026-12-26T15:45:34Z",
       "market": "A股",
       "sentiment": "中性",
-      "url": "https://finance.eastmoney.com/a/202612263965115396.html",
-      "id": "n-19359a78e4",
-      "dedup_key": "19359a78e4dc015f40bba3c1"
+      "url": "https://finance.eastmoney.com/a/202612263965141920.html",
+      "id": "n-381abf1977",
+      "dedup_key": "381abf197780ac90e34d08d2"
     },
     {
-      "title": "胡海泉回应股票亏损1个亿：有谣传说我炒股亏钱了 尹正还特意刷礼物来安慰",
-      "summary": "【胡海泉回应股票亏损1个亿：有谣传说我炒股亏钱了 尹正还特意刷礼物来安慰】12月26日，“胡海泉回应股票亏损”上热搜。在综艺节目《声生不息》中，胡海泉、王铮亮、王栎鑫聊起了兄弟情谊，胡海泉说，之前在直播时发现尹正给自己刷礼物，原来是有谣传他炒股亏钱，尹正特意来安慰他。",
+      "title": "年薪近460万元！AI安全机构开启抢人大战",
+      "summary": "【年薪近460万元！AI安全机构开启抢人大战】AI行业的抢人大战，正蔓延至AI安全领域。随着大模型迭代速度越来越快，AI安全研究人员的工作量也与日俱增。尽管今年下半年求职者数量激增，多家AI安全研究机构仍面临人手短缺的困境，有机构甚至将年薪开到了近69万美元（约合人民币460万元），依然招不到足够多的顶尖人才。",
       "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-26T09:16:04Z",
+      "published_at_utc": "2026-12-26T15:30:08Z",
       "market": "A股",
       "sentiment": "中性",
-      "url": "https://finance.eastmoney.com/a/202612263965114847.html",
-      "id": "n-4216ebafe3",
-      "dedup_key": "4216ebafe3812dc908672525"
+      "url": "https://finance.eastmoney.com/a/202612263965133620.html",
+      "id": "n-9bad05610b",
+      "dedup_key": "9bad05610bb109c22a622e16"
+    },
+    {
+      "title": "Where is Iran's enriched uranium? Russia says even Tehran may not know - Ynetnews",
+      "summary": "Where is Iran's enriched uranium? Russia says even Tehran may not know  Ynetnews",
+      "source": "Google News 英文（Uranium & Nuclear）",
+      "published_at_utc": "2026-12-26T15:25:01Z",
+      "market": "铀与核电",
+      "sentiment": "中性",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5WWUJYNmdUdjFfNTJJcHJBaWN0OW9udHFzSm5lelh1Y3dJTnpsSkl5d0V1a0tOQklXOVgwUHJXSXoySHBJbjViTTlIci1SWUY2eGhycTZR?oc=5",
+      "id": "n-19b1b31b6f",
+      "dedup_key": "19b1b31b6f7df3b93f39152d"
+    },
+    {
+      "title": "伊拉克与伊朗两国外长通话 强调避免局势升级",
+      "summary": "【伊拉克与伊朗两国外长通话 强调避免局势升级】当地时间26日，据伊拉克外交部声明，伊拉克外长侯赛因当天与伊朗外长阿拉格齐通电话。阿拉格齐在通话中对巴格达当前局势及事态发展表示关切，强调伊朗致力于避免局势升级，随时准备向伊拉克方面提供帮助。侯赛因对伊朗外长来电表示感谢，并强调伊拉克政府致力于避免局势升级和流血事件发生。",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-26T15:11:25Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://finance.eastmoney.com/a/202612263965140937.html",
+      "id": "n-40ad59e40c",
+      "dedup_key": "40ad59e40c2c7ce3280247b8"
+    },
+    {
+      "title": "41% of S&P 500 Stocks Couldn’t Beat Treasury Bills This Year - 24/7 Wall St.",
+      "summary": "41% of S&amp;P 500 Stocks Couldn’t Beat Treasury Bills This Year  24/7 Wall St.",
+      "source": "Google News 英文（Fed/US Stocks）",
+      "published_at_utc": "2026-12-26T15:08:00Z",
+      "market": "美股",
+      "sentiment": "偏利好",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQQUJ6UnRaVjNzbkp2NGRHa1liUUhPV0ZNWlF6NFZNRWktNC02Q1RyYTFzRzhjWDNUclZGTENBekVXTkFkZGFVN3J1U3Z4ckQwbXlaa0lKWHlPTjVuRmZ0eWxjeHRhbmlYWEVmbk1YRlJrQW1SR1R6Q0ptSTVQRmdZQ1RIVGVBYUxkR0JBMFlFTzZ3SUk4TEQ0SFg5YUtOamRpcGNr?oc=5",
+      "id": "n-8046d3384b",
+      "dedup_key": "8046d3384b215a074ab279df"
+    },
+    {
+      "title": "罗杰斯公司遭遇网络安全事件 部分客户信息疑似泄露",
+      "summary": "【罗杰斯公司遭遇网络安全事件 部分客户信息疑似泄露】罗杰斯公司发言人称，确认发生网络安全事件，第三方可能获取了客户姓名、联系方式及其他数据。该公司表示，本次泄露不涉及财务信息。罗杰斯于12月20日发现该事件，并且已通知执法部门。第三方未经授权访问了加拿大安大略省、新不伦瑞克省以及纽芬兰地区员工使用的一套内部系统。",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-26T14:45:49Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://finance.eastmoney.com/a/202612263965139982.html",
+      "id": "n-0c17983293",
+      "dedup_key": "0c1798329375affcc45ec2d3"
+    },
+    {
+      "title": "专家：A股调整已近尾声，有望走出独立行情，前提是美股得先跌一把 - 新浪网",
+      "summary": "专家：A股调整已近尾声，有望走出独立行情，前提是美股得先跌一把  新浪网",
+      "source": "Google News 中文（A股/港股）",
+      "published_at_utc": "2026-12-26T14:41:00Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxORUVNSDl2S2EySVhWTDJlRTNuWENJbExOa1lnbHF1S0p2STRuYllZN2pqQWtWLVljeXRsbG1zZXhLaEE1WVp3TlBmUEJuTWlaU1dEUmlZdlc2dXdVTG1QOEc2NVdrNnBMUEw0djNQYkUyN01OelJYYmh5cjFmMi04OGJB?oc=5",
+      "id": "n-995376f7ef",
+      "dedup_key": "995376f7ef305c985cf2d1dc"
+    },
+    {
+      "title": "马斯克发文回忆中国室友 获热烈回应",
+      "summary": "【马斯克发文回忆中国室友 获热烈回应】北京时间12月25日夜，美国企业家马斯克在社交媒体上转发一段中国好友任宇翔的采访视频，回忆两人31年前共同求学的往事。26日上午，任宇翔亲自发文回应。",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-26T14:40:27Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://finance.eastmoney.com/a/202612263965136093.html",
+      "id": "n-c404829129",
+      "dedup_key": "c40482912946f861047bc9cc"
+    },
+    {
+      "title": "尼日利亚发生踩踏事件造成至少20人死亡",
+      "summary": "【尼日利亚发生踩踏事件造成至少20人死亡】尼日利亚包奇州州长12月26日表示，当天在包奇州举行的一场礼物分发活动上发生踩踏事件，造成至少20人死亡，多人受伤。",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-26T14:29:09Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://finance.eastmoney.com/a/202612263965138135.html",
+      "id": "n-38d00908ed",
+      "dedup_key": "38d00908ed8a0d32cbb15ee3"
+    },
+    {
+      "title": "美国大使馆受威胁 伊拉克加强首都安保",
+      "summary": "【美国大使馆受威胁 伊拉克加强首都安保】伊拉克内政部26日发表声明说，内政部长亚西尔·马利基已指示内政部各安全单位在首都巴格达全境进行部署，以加强安保措施，并坚决打击任何违法行为或破坏公共安全与秩序的企图。当天早些时候，伊拉克什叶派武装组织“真主旅”安全官员阿布·穆贾希德·阿萨夫发表声明，警告巴格达居民远离美国驻...",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-26T14:23:27Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://finance.eastmoney.com/a/202612263965137317.html",
+      "id": "n-c0cfa8ece9",
+      "dedup_key": "c0cfa8ece9977873f8198fdc"
+    },
+    {
+      "title": "受超强厄尔尼诺影响 多国遭遇极端天气",
+      "summary": "【受超强厄尔尼诺影响 多国遭遇极端天气】受当前超强厄尔尼诺现象影响，南美洲和非洲多国近期持续遭遇异常天气。巴西广袤的亚马孙地区长期处于干旱状态的同时，厄瓜多尔、秘鲁、巴拉圭和刚果（金）等多国遭遇暴雨侵袭，并造成人员伤亡。",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-26T14:22:46Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://finance.eastmoney.com/a/202612263965137423.html",
+      "id": "n-4e1761ce5b",
+      "dedup_key": "4e1761ce5b8345abfd6725f8"
+    },
+    {
+      "title": "胡塞武装打击沙特电站和雷达设施",
+      "summary": "【胡塞武装打击沙特电站和雷达设施】萨那消息：也门胡塞武装26日说，该组织打击了沙特阿拉伯首都利雅得的两座电站及沙特西南部的一处雷达设施。胡塞武装军事发言人叶海亚·萨雷亚当天通过该组织控制的马西拉电视台发表声明称，打击造成利雅得8号电站“严重受损”，5号电站起火。针对沙特西南部阿西尔地区海米斯穆谢特一处雷达设施的打...",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-26T14:22:46Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://finance.eastmoney.com/a/202612263965136516.html",
+      "id": "n-be17aed345",
+      "dedup_key": "be17aed3456ff88185ab2101"
+    },
+    {
+      "title": "推理市场爆发式增长 算力需求“换挡” 耐心资本陪跑",
+      "summary": "【推理市场爆发式增长 算力需求“换挡” 耐心资本陪跑】随着智能体技术加速演进，人工智能正从以训练模型为主，迈向推理和大规模应用的新阶段。产业竞争也从单颗芯片延伸到系统集群，升级需求沿着产业链向上游制造装备传导。与此同时，国产算力正从“单打独斗”转向“全链协同”，长期资本也在陪伴科技企业长跑。一边是AI应用加速铺开...",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-26T14:01:02Z",
+      "market": "A股",
+      "sentiment": "偏利好",
+      "url": "https://finance.eastmoney.com/a/202612263965135580.html",
+      "id": "n-e2daeea123",
+      "dedup_key": "e2daeea123b68a8670ead241"
+    },
+    {
+      "title": "衡水至黄骅港高铁12月28日开通运营",
+      "summary": "【衡水至黄骅港高铁12月28日开通运营】12月26日，据中国铁路消息，衡水至黄骅港高速铁路（以下简称衡港高铁）将于12月28日开通运营，衡水北站至黄骅港站最快1小时41分钟可达，将为京津冀协同发展注入新动能。",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-26T13:56:35Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://finance.eastmoney.com/a/202612263965133981.html",
+      "id": "n-bc3862bac2",
+      "dedup_key": "bc3862bac27d67e44226bdf2"
+    },
+    {
+      "title": "Buffett's children remain in control at Berkshire... for now",
+      "summary": "The Estate of Warren E. Buffett is now the official owner of Berkshire Hathaway shares representing nearly 30% of the shareholders' voting power.",
+      "source": "CNBC Top News",
+      "published_at_utc": "2026-12-26T13:52:10Z",
+      "market": "美股",
+      "sentiment": "中性",
+      "url": "https://www.cnbc.com/2026/12/26/buffetts-children-remain-in-control-at-berkshire-for-now.html",
+      "id": "n-01e2a7140c",
+      "dedup_key": "01e2a7140c49819ab1e72b56"
+    },
+    {
+      "title": "Boxing Day sales off to steady start, early data suggests",
+      "summary": "Figures from MRI Software show footfall across all UK retail destinations was 0.2% below last year's level.",
+      "source": "BBC Business",
+      "published_at_utc": "2026-12-26T13:45:48Z",
+      "market": "宏观/时政",
+      "sentiment": "偏利空",
+      "url": "https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&at_campaign=rss",
+      "id": "n-75d2600930",
+      "dedup_key": "75d260093055faa5266f19b4"
+    },
+    {
+      "title": "两家A股公司，拟重大资产重组 - 同花顺财经",
+      "summary": "两家A股公司，拟重大资产重组  同花顺财经",
+      "source": "Google News 中文（A股/港股）",
+      "published_at_utc": "2026-12-26T12:12:06Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE85bXZOZjN5dUpvOGdOaEZ2V0NrOGU0ZVpQNjlFRENGSHR1WGY3dWdBSXRXOWFhQTZqY2VaTGJndTdMUWJDWExLNXpYVHZvWkY3TzJOa2xldzBMb2xUMzVfVVp3?oc=5",
+      "id": "n-a8e006b356",
+      "dedup_key": "a8e006b3567061b35b144887"
+    },
+    {
+      "title": "重大资产重组，两只A股突发公告 - 凤凰网财经",
+      "summary": "重大资产重组，两只A股突发公告  凤凰网财经",
+      "source": "Google News 中文（A股/港股）",
+      "published_at_utc": "2026-12-26T10:51:48Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBCYjR6ZTBUdF9pblE0RXRnNFRZWXd6VVd0WnhKQWhqR0FJVEFjLURBSkM5VEVfUmp2R2ZVT2xQam5TVU9sWFJrN0VJTFhSS1Ji?oc=5",
+      "id": "n-17b2cf3957",
+      "dedup_key": "17b2cf395756d78d801f0525"
+    },
+    {
+      "title": "Fed Raised Rates Despite Job Losses, Echoing a 2005 Move That Preceded an S&P 500 Drawdown - PrimeXBT",
+      "summary": "Fed Raised Rates Despite Job Losses, Echoing a 2005 Move That Preceded an S&amp;P 500 Drawdown  PrimeXBT",
+      "source": "Google News 英文（Fed/US Stocks）",
+      "published_at_utc": "2026-12-26T10:01:46Z",
+      "market": "美股",
+      "sentiment": "中性",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWWlPRzZEdWlyakVudW5ubDlLVWZxRFVFRjlBUDhkYnBCUy1pem43UlZwV0ZjeGdIcF94YnFpWGFVTkRxRTFxcEZTYm5DazM5c3N6bmd2bEl5T0REemEzZXFmSlJyZTFSVm5SaUJUTHZrRllIcGw0QnB6NjZuZ2tvcWRDZWRvYlJpRGZscHFGd0dLZWRsSS1XLTFUOVBobUszeFZNcTRrcndnQQ?oc=5",
+      "id": "n-a909aba8eb",
+      "dedup_key": "a909aba8eb28711865c076fd"
+    },
+    {
+      "title": "Keep the labels and sell it straight away - how to make money from unwanted Christmas presents",
+      "summary": "From keeping labels intact to avoiding online scammers, experts share their tips.",
+      "source": "BBC Business",
+      "published_at_utc": "2026-12-26T09:50:53Z",
+      "market": "宏观/时政",
+      "sentiment": "中性",
+      "url": "https://www.bbc.co.uk/news/articles/c35y19vlx8vpo?at_medium=RSS&at_campaign=rss",
+      "id": "n-ad2185e42d",
+      "dedup_key": "ad2185e42d5f360dc7621350"
     },
     {
       "title": "Stock Market Investors Just Got a Rare Warning From the Federal Reserve. History Says This Could Happen in 2027. - The Motley Fool",
@@ -115,105 +313,6 @@
       "dedup_key": "b65640def04580fa21ab63bd"
     },
     {
-      "title": "多家中国企业反制Anthropic：声湃、蚂蚁inclusionAI、原点星辉接连出手",
-      "summary": "【多家中国企业反制Anthropic：声湃、蚂蚁inclusionAI、原点星辉接连出手】近日，围绕美国人工智能公司 Anthropic 旗下 Claude 的数据获取和模型使用政策，中国科技行业出现一波限制措施。中国播客基础设施平台声湃（WavPub）、蚂蚁集团旗下 AI 团队 inclusionAI，以及国内...",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-26T09:12:00Z",
-      "market": "A股",
-      "sentiment": "偏利空",
-      "url": "https://finance.eastmoney.com/a/202612263965114664.html",
-      "id": "n-9149bd6124",
-      "dedup_key": "9149bd6124f0167098fbe6a5"
-    },
-    {
-      "title": "四川泸州市泸县发生4.5级地震 震源深度10千米",
-      "summary": "【四川泸州市泸县发生4.5级地震 震源深度10千米】中国地震台网正式测定：12月26日16时58分在四川泸州市泸县（北纬29.08度，东经105.44度）发生4.5级地震，震源深度10千米。",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-26T09:10:34Z",
-      "market": "A股",
-      "sentiment": "中性",
-      "url": "https://finance.eastmoney.com/a/202612263965114722.html",
-      "id": "n-e977adaf23",
-      "dedup_key": "e977adaf2351c508bc04e1fe"
-    },
-    {
-      "title": "自重50吨以内最高载荷100吨 中国自研抱罐车将进入土耳其市场",
-      "summary": "【自重50吨以内最高载荷100吨 中国自研抱罐车将进入土耳其市场】将要进入土耳其市场的100吨铰接抱罐车等5款冶金矿山新装备26日在沪亮相，这些新装备集“智能化、绿色化、融合化、高端化”于一体。",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-26T09:09:07Z",
-      "market": "A股",
-      "sentiment": "中性",
-      "url": "https://finance.eastmoney.com/a/202612263965113480.html",
-      "id": "n-2042617558",
-      "dedup_key": "20426175589b76b33288981c"
-    },
-    {
-      "title": "屠光绍：当前居民财富结构呈现由不动产向金融市场转移的长期趋势",
-      "summary": "【屠光绍：当前居民财富结构呈现由不动产向金融市场转移的长期趋势】“财富管理是金融体系转轨的重要内容”，屠光绍说，财富管理的功能定位是直接服务于提高人民群众生活水平、扩大内需、促进消费的战略大局。当前居民财富结构正发生深刻调整，呈现由不动产逐步向金融市场转移的长期趋势，财富管理体系可以更好的匹配居民多元化资产配置需...",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-26T09:03:00Z",
-      "market": "A股",
-      "sentiment": "中性",
-      "url": "https://finance.eastmoney.com/a/202612263965113272.html",
-      "id": "n-8b1deacc5a",
-      "dedup_key": "8b1deacc5a9da942b3d72f7a"
-    },
-    {
-      "title": "四川泸州市泸县附近发生4.6级左右地震",
-      "summary": "【四川泸州市泸县附近发生4.6级左右地震】中国地震台网自动测定：12月26日16时58分在四川泸州市泸县附近（北纬29.08度，东经105.45度）发生4.6级左右地震，最终结果以正式速报为准。",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-26T09:02:00Z",
-      "market": "A股",
-      "sentiment": "中性",
-      "url": "https://finance.eastmoney.com/a/202612263965113378.html",
-      "id": "n-ce1a2f5526",
-      "dedup_key": "ce1a2f5526e0be82a0121a33"
-    },
-    {
-      "title": "以色列防长要求调查内塔尼亚胡",
-      "summary": "【以色列防长要求调查内塔尼亚胡】据以色列媒体12月25日报道，以色列国防部长利伯曼当天呼吁调查前总理内塔尼亚胡在下台前一天下令以色列国防军打击伊朗一事。利伯曼称，内塔尼亚胡在新旧政府权力交接前夕，未经法律规定的批准程序，指示以军准备采取军事行动，企图造成以色列“不得不发动战争”的既成事实，此举“超越了他的权限”并...",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-26T08:56:52Z",
-      "market": "A股",
-      "sentiment": "中性",
-      "url": "https://finance.eastmoney.com/a/202612263965112925.html",
-      "id": "n-aa99406036",
-      "dedup_key": "aa99406036de6c595448b9bd"
-    },
-    {
-      "title": "总投资约5亿元 两个重点项目在厦门成功拿地",
-      "summary": "【总投资约5亿元 两个重点项目在厦门成功拿地】据海西晨报消息，近日，海泛智能制造有限公司、镝尔智创（厦门）科技有限公司入驻厦门海洋高新技术产业园区，两家公司分别竞得临空经济片区海洋高新区2026XG03-G、2026XG06-G地块，合计用地56.1亩，总投资约5亿元。项目投用后，将进一步完善临空经济片区船用零部...",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-26T08:56:05Z",
-      "market": "A股",
-      "sentiment": "中性",
-      "url": "https://finance.eastmoney.com/a/202612263965112830.html",
-      "id": "n-68b2ab43ea",
-      "dedup_key": "68b2ab43ea659682d37ffc6b"
-    },
-    {
-      "title": "上海发布中心城区低温蓝色预警：最低气温将降至零下2℃左右",
-      "summary": "【上海发布中心城区低温蓝色预警：最低气温将降至零下2℃左右】上海市气象台2026年12月26日16时50分发布中心城区低温蓝色预警信号：预计明天早晨中心城区大部最低气温将降至零下2℃左右，请敏感人群做好防寒保暖措施。",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-26T08:53:57Z",
-      "market": "A股",
-      "sentiment": "偏利空",
-      "url": "https://finance.eastmoney.com/a/202612263965112747.html",
-      "id": "n-1e91c54921",
-      "dedup_key": "1e91c54921f4d8f546c2a110"
-    },
-    {
-      "title": "湖南永兴“天下银楼”被拍卖，降价约524万元成交",
-      "summary": "【湖南永兴“天下银楼”被拍卖，降价约524万元成交】阿里资产官网显示，12月25日，位于湖南郴州市永兴县的地标建筑“天下银楼”（中国白银文化馆）及景区相关资产，被竞买人以起拍价2095.21万元拍下，较上次下调约524万元。",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-26T08:52:00Z",
-      "market": "A股",
-      "sentiment": "偏利空",
-      "url": "https://finance.eastmoney.com/a/202612263965114923.html",
-      "id": "n-f7ba7e7713",
-      "dedup_key": "f7ba7e7713e6dbf2ff3038d6"
-    },
-    {
       "title": "华虹宏力：融资净偿还1.21亿元，融资余额32.59亿元 - 东方财富",
       "summary": "华虹宏力：融资净偿还1.21亿元，融资余额32.59亿元  东方财富",
       "source": "Google News 中文（半导体材料）",
@@ -225,15 +324,26 @@
       "dedup_key": "8d96da3f5cce29cb84fd3b16"
     },
     {
-      "title": "A股利好！外资机构发布2027年展望，看好中国股市 - 新浪网",
-      "summary": "A股利好！外资机构发布2027年展望，看好中国股市  新浪网",
+      "title": "专栏｜A股牛转熊还是牛再来？ - 财新周刊",
+      "summary": "专栏｜A股牛转熊还是牛再来？  财新周刊",
       "source": "Google News 中文（A股/港股）",
-      "published_at_utc": "2026-12-26T06:48:00Z",
+      "published_at_utc": "2026-12-26T08:42:45Z",
       "market": "A股",
-      "sentiment": "偏利好",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFB0eXh1U1E2T193QnVxc1ZzTzRGTF9xYzRLaWl6eHNaS2pTOURVUlp5MkpsU0FqMTJaYXBVMlhXTHRjd0IwQnZSOUt6TjFFUVhYcV95eGtNX2I3ZHVNcWhxZE1RcVJWbUthYW00dnlLeGJmQQ?oc=5",
-      "id": "n-8293226b93",
-      "dedup_key": "8293226b93ff0207c1e59cd4"
+      "sentiment": "中性",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE82dXh5NG1kNHZ3ZXNsaDFmSVAwa0Z0aElWRUFpVDRoNUNIVVVuMklLUXBwMDkzejNkaHZXUHlqUGt1YmdERFIxZlZ0VVd3UzdBRTB2TTVXMEpneDdyb3htSg?oc=5",
+      "id": "n-54fb549fbd",
+      "dedup_key": "54fb549fbdc6f662004ef74c"
+    },
+    {
+      "title": "成交额降至年内低点，A股的钱去哪了？_滚动新闻_财经 - 证券之星",
+      "summary": "成交额降至年内低点，A股的钱去哪了？_滚动新闻_财经  证券之星",
+      "source": "Google News 中文（A股/港股）",
+      "published_at_utc": "2026-12-26T08:31:41Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9ZUTdMcjI4VFpHQjltdE9lcEJkZ29kTDhwN21nUDgtamI3NldZdzNrNmpNWlF5a1hFcE9ocHJEMlFyRGNOQWVCXzdFaWdsNVk5VHRFc2FPM2FIM1JNMXMtWA?oc=5",
+      "id": "n-efa892bca9",
+      "dedup_key": "efa892bca9b93aeb0dd5f7c0"
     },
     {
       "title": "An AI attack on a central bank and UBS in Miami? One bank’s 10 wild predictions for 2027",
@@ -247,17 +357,6 @@
       "dedup_key": "64bfc192f69ea7d0dac6f831"
     },
     {
-      "title": "10连一字跌停，净亏损9亿元！A股一公司锁定退市 - 同花顺财经",
-      "summary": "10连一字跌停，净亏损9亿元！A股一公司锁定退市  同花顺财经",
-      "source": "Google News 中文（A股/港股）",
-      "published_at_utc": "2026-12-26T05:34:53Z",
-      "market": "A股",
-      "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBnWWduOVJxQmQ5RWtSRHpCbDdZVlJJeXZzV1NFNVJhdWt0MTA0bTFZbE5sSTltc0ZRZDFxM2d2cGRnNXBpaHhxdUxfTVVUY2NPc3VTd2Z2WUhVV0otZmxpaDJR?oc=5",
-      "id": "n-a9059f4ebc",
-      "dedup_key": "a9059f4ebc0b6154d49dd3fa"
-    },
-    {
       "title": "港股One Week | 港股这3.14%涨得有点心虚；下周6只新股上市 - 每日经济新闻",
       "summary": "港股One Week | 港股这3.14%涨得有点心虚；下周6只新股上市  每日经济新闻",
       "source": "Google News 中文（A股/港股）",
@@ -267,28 +366,6 @@
       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA0TlMxRFRIT0gxUHRZSTFHYkktbnpVNzB5cllXNmdkejlsR0MtRUtwSjlNQUJEa3NlaHF2Ukc1Skx0WkNnZHNDMTBmNkNrRDFoTnZIUGtZbDljRU9MWkQ4ZktDUUMzQQ?oc=5",
       "id": "n-1a76ba5bc5",
       "dedup_key": "1a76ba5bc50ccd41b80ae339"
-    },
-    {
-      "title": "South Korea begins work on nuclear-powered submarine, seeks enriched uranium from US - Goa Chronicle",
-      "summary": "South Korea begins work on nuclear-powered submarine, seeks enriched uranium from US  Goa Chronicle",
-      "source": "Google News 英文（Uranium & Nuclear）",
-      "published_at_utc": "2026-12-26T04:49:29Z",
-      "market": "铀与核电",
-      "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQRExPNE51UFFNQ1oxNFdpR2diLWZ2RGgwMlZQNE00aEFoazVMMXVlMFpfelV4LXFnMkphMDdrdFJHdkRVY3JCSExRTTZiN202UHU2ejJXUlF3Wmdvam95dWswb01fenpsWnFKZUtNb1NuOGc5YmFQMWN5cjJ6RUpscUhFTVpwVkhnUTZmazVubERpZ1g0QTZuTFNwU3M5N2JROWNGckI0cnFMd0d1U0E?oc=5",
-      "id": "n-3065d018e0",
-      "dedup_key": "3065d018e0052f5d8ff06948"
-    },
-    {
-      "title": "2026年港股IPO迎A+H大年 40家A股上市公司完成H股发行 - 36Kr",
-      "summary": "2026年港股IPO迎A+H大年 40家A股上市公司完成H股发行  36Kr",
-      "source": "Google News 中文（A股/港股）",
-      "published_at_utc": "2026-12-26T01:47:18Z",
-      "market": "港股",
-      "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5CX0RqMzZXaDVnaGRyZlVsWWRXNGpmY3A0Z3JmMWJpMy1rY1ZvQ2djSUYzY3dfQ2tzSTlaTXFCWnVPSlFyYzE1eDBDYmFlNGtWTUhXcVpWb3M?oc=5",
-      "id": "n-c1cfb4c9fb",
-      "dedup_key": "c1cfb4c9fb191f38bbb8b056"
     },
     {
       "title": "港股IPO迎A+H大年 储备梯队持续扩容 - 证券时报",
@@ -302,17 +379,6 @@
       "dedup_key": "a3108b38a5e38a0dbf5f3193"
     },
     {
-      "title": "2026年A股结构性特征凸显红利赛道成最大赢家_股市直击 - 证券之星",
-      "summary": "2026年A股结构性特征凸显红利赛道成最大赢家_股市直击  证券之星",
-      "source": "Google News 中文（A股/港股）",
-      "published_at_utc": "2026-12-26T00:36:37Z",
-      "market": "A股",
-      "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE0xOFoxMTFXWXBqRE96cEZyX3RlaVM0d2QtdU5HdmpZejdUN0pjLTM5MEo0cVc2aFNDMkMyRl9TMjh0QkowYXEzc1J4NTE3dERBM05YcHRoWkZsc0dMbncxbFpR?oc=5",
-      "id": "n-4fe53496cf",
-      "dedup_key": "4fe53496cfd7ea5eb6d89c18"
-    },
-    {
       "title": "中芯国际（688981）12月25日主力资金净买入5.15亿元_主力研究 - 证券之星",
       "summary": "中芯国际（688981）12月25日主力资金净买入5.15亿元_主力研究  证券之星",
       "source": "Google News 中文（半导体材料）",
@@ -324,37 +390,15 @@
       "dedup_key": "7cec8eabf1232e88b817ef63"
     },
     {
-      "title": "热程序依赖的dhupi叶介导锌前驱体向含ZnO粉末的部分转化：XRD、FTIR、UV–Vis与SEM–EDX关联证据 - 生物通",
-      "summary": "热程序依赖的dhupi叶介导锌前驱体向含ZnO粉末的部分转化：XRD、FTIR、UV–Vis与SEM–EDX关联证据  生物通",
-      "source": "Google News 中文（半导体材料）",
-      "published_at_utc": "2026-12-25T23:59:15Z",
-      "market": "半导体材料",
-      "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5jaTFibUV2Zm9UYWtYekgwZ2JmV21wYmdkZ1FoaF9fRzc5dkJXNzdvRUdFN3MyYUE4Q0lCNVRsY2xWVTBObldUTjhjd3NKT0dsdWxXTlFvdnBfY1lUSG5hRXRWTzZveV80TkNZRXN3?oc=5",
-      "id": "n-36723e9095",
-      "dedup_key": "36723e90954fc5a18eab6a05"
-    },
-    {
-      "title": "A股一周熊股出炉：最熊股跌超64%，美邦服饰跌超40% - 21财经",
-      "summary": "A股一周熊股出炉：最熊股跌超64%，美邦服饰跌超40%  21财经",
+      "title": "2026年A股“净回报”高达1.3万亿元 - 东方财富",
+      "summary": "2026年A股“净回报”高达1.3万亿元  东方财富",
       "source": "Google News 中文（A股/港股）",
-      "published_at_utc": "2026-12-25T23:00:00Z",
+      "published_at_utc": "2026-12-25T21:27:14Z",
       "market": "A股",
       "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNTXE5XzlsdXlsbTd1VDUxTTdaSGo4UzR5V2N1WWs4aGpGdUpaai1XOEJlSjJJZFEzNG9oSk1oZnB4cEhWLS1nenNEVnlZQkVPamxvOTVmb25zdHdWdFA2QzBTVGJjTFMtajhqclVMQXNnaFhfeU1UbHRRRzhEdzJpbkdGbE9NQ3RLZDBLVw?oc=5",
-      "id": "n-47b8fe5251",
-      "dedup_key": "47b8fe525178365cc7203c15"
-    },
-    {
-      "title": "Strategist Warns the S&P 500 Could Fall 15% Back to Its March Lows - 24/7 Wall St.",
-      "summary": "Strategist Warns the S&amp;P 500 Could Fall 15% Back to Its March Lows  24/7 Wall St.",
-      "source": "Google News 英文（Fed/US Stocks）",
-      "published_at_utc": "2026-12-25T18:32:00Z",
-      "market": "美股",
-      "sentiment": "偏利空",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUFQzdHFJOXV0TXlId2d2ZmcwLTB1dHFmYnNSTnN4QjZxa3ZCOHFsR3dDM3l4WnFEZFZFSmxTUnhNV2xzZjJJWXVvZlhraER6cmV6ODQwZUV5R09HVUVHVTRrRXRkT2lxa0dIM0hGZjQxQUZCQ2VTLWc5cFZUMERiR0ttZDVhVDdkNFh3empGcWhoRERqZ0pvNEMzdkNiaEVMRFFRVlpVVVZMTDZN?oc=5",
-      "id": "n-154ed1d1d2",
-      "dedup_key": "154ed1d1d2ce05f0539b82c6"
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9HNTI2THdzdGxENE9zZ1FNZWo4UWVmYmJhSEVqSDFPSFhrRldmdDR4TWJPdFhWa1M5eG43X19UUUYycW5nMVlQR0d5YVVxMy1zZ1oxNVltaHprWWZGTGNMdnRhMWhuZw?oc=5",
+      "id": "n-279e15762b",
+      "dedup_key": "279e15762b41f61ab60af5a8"
     },
     {
       "title": "12月24日，中国铀业上涨0.38%，解码当前机构状态 - 9fzt.com",
@@ -368,17 +412,6 @@
       "dedup_key": "5441c579950773e08d96b892"
     },
     {
-      "title": "S&P 500 Could Fall 15% to Its March Low, Wall Street Strategist Warns - BeInCrypto",
-      "summary": "S&amp;P 500 Could Fall 15% to Its March Low, Wall Street Strategist Warns  BeInCrypto",
-      "source": "Google News 英文（Fed/US Stocks）",
-      "published_at_utc": "2026-12-25T16:32:57Z",
-      "market": "美股",
-      "sentiment": "偏利空",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBfQUpTdko2YVk3anE2QkZiT2ROejJ4Wmg5Qzl1T3VrYWx4RmZzTXNBcDByUnNBUVpRNDlhS01mRnlRdGhLcjVMXzRTRGNKakpvQThyeUlCNkFMVzdNdkxwdi11NA?oc=5",
-      "id": "n-9d1d3f98c2",
-      "dedup_key": "9d1d3f98c289bb8d5cc98a00"
-    },
-    {
       "title": "China warns of global economic chaos over US chip law",
       "summary": "Trump has acknowledged that the legislation would \"likely cause a large-scale trade war, and worse\".",
       "source": "BBC Business",
@@ -390,48 +423,15 @@
       "dedup_key": "a360d90d1668c4daf10dafb6"
     },
     {
-      "title": "A股成交额创年内新低 年末行情将如何演绎？ - 东方财富",
-      "summary": "A股成交额创年内新低 年末行情将如何演绎？  东方财富",
-      "source": "Google News 中文（A股/港股）",
-      "published_at_utc": "2026-12-25T13:54:12Z",
-      "market": "A股",
-      "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE11Y1R4WXNxSlA0SWFybDVBRG14STBhWF84Q3RWejJzbTkzTFJoSlkwRFAwNmUySk15OEg3V3FYeFB4QjQ2NHd0Q0hSTDl2ejAydURHY0dvTFVIRFN1ZGdaZw?oc=5",
-      "id": "n-6751e03db9",
-      "dedup_key": "6751e03db9a251f164b0e728"
-    },
-    {
-      "title": "Effect of frequency of nitrogen fertilization on the rhizosphere soil bacterial community and yield of forage maize in arid areas - Scielo.cl",
-      "summary": "Effect of frequency of nitrogen fertilization on the rhizosphere soil bacterial community and yield of forage maize in arid areas  Scielo.cl",
-      "source": "Google News 英文（Semiconductor Materials）",
-      "published_at_utc": "2026-12-25T13:49:34Z",
+      "title": "中芯国际(00981)_中芯国际怎么样 - 热门讨论 - 雪球",
+      "summary": "中芯国际(00981)_中芯国际怎么样 - 热门讨论  雪球",
+      "source": "Google News 中文（半导体材料）",
+      "published_at_utc": "2026-12-25T13:31:34Z",
       "market": "半导体材料",
       "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNYWR5eWh2Q2EwUXYxMzVOMnhibHA2Z29OUVJ3V3VOSXNWRHlaLWRaaWk2YjBBLUNFWXBJSlFXWHBmUUd6bHV6cnluVVlSaTBWbjhJVjU2b3BFa1h3LTNHdHhrZDZvYmNtam5HWmpWS2M1QkFQUjFQMnJuWTRDQWNaaGNfbUZPQQ?oc=5",
-      "id": "n-0c7c565ef4",
-      "dedup_key": "0c7c565ef4674dbdbe813e30"
-    },
-    {
-      "title": "'We're always the experiment': Navajo organizer fights uranium waste cleanup plan, fears residents' safety - The Cool Down",
-      "summary": "'We're always the experiment': Navajo organizer fights uranium waste cleanup plan, fears residents' safety  The Cool Down",
-      "source": "Google News 英文（Uranium & Nuclear）",
-      "published_at_utc": "2026-12-25T13:35:00Z",
-      "market": "铀与核电",
-      "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQa0FHMHltMnBpMVFpNGdqbDN5T25VRGJhNHp2amhtZVliNTNxVHJJaWhtQ3BYTTByUGIxZHc5cG4zeGFXSDFOQzdNRXlXUmViYVBqMkF6V25nbGthZWdsMEtLUEFYSXdSOWp2WWN3Zi1vdWVxSm1Ecjc1cnFiNFRjRDdaR3o1TE1YcHc?oc=5",
-      "id": "n-0b61e3d80b",
-      "dedup_key": "0b61e3d80b055b969e342386"
-    },
-    {
-      "title": "Shanghai Sinyang Semiconductor Materials Co., Ltd. Class A Market Cap – SZSE:300236 - TradingView",
-      "summary": "Shanghai Sinyang Semiconductor Materials Co., Ltd. Class A Market Cap – SZSE:300236  TradingView",
-      "source": "Google News 英文（Semiconductor Materials）",
-      "published_at_utc": "2026-12-25T13:15:57Z",
-      "market": "半导体材料",
-      "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9keWhtRUFzTlNSX3BZeUVDV1p6QThwVklfQzVSVVJYbHh4alVHQXphMG0zM2k5bVE1WGE3M1JMMTBXdno4c3pxUElPQ1hQS1otekY4UTdhTzdBbVJUQWV2THQwb3dDQ2dQRnptVE41WTI3WmFsMkdpbmJn?oc=5",
-      "id": "n-49778d0a99",
-      "dedup_key": "49778d0a99682ce00eb3b032"
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9ydFNiRFU4bkRTRnRlRjBqZWkwSEcwWmx0NUFXbEl4dEVrR0xlVHExdVdFSWRiRWdlY2xlZDZUZDBMR0M3X1p0ZHQ2WQ?oc=5",
+      "id": "n-c7d49e23cb",
+      "dedup_key": "c7d49e23cbb3a73753cfd6ad"
     },
     {
       "title": "S&P 500 Forecast: SPX falls as AI worries weigh ahead of Fed rate decisions. - www.stonex.com",
@@ -443,17 +443,6 @@
       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOU3V4cXdsRU9fRzNKeHIzMkZtT1RBdGZZRTlIc0owb2YxQ3lOY0MtdDVCbkhFaFRyRS1GMWFoZUlQRU1UUFEyVnpXMUFtREJtS1BOM2poeFhESG9GcF9oSXhVM3NLZlBBc1dSSGlVV3hSSUc4a1RWRExKYVlfTTd0dWw2NVE0VkxfNGVMNm5RLWcteGNDai1nRG9JRTl0OVdiMFpuX3dnTklieXV1Rjd6QkxrdnBPRlJSeGtIY1N5cGJDUQ?oc=5",
       "id": "n-20afbe7eba",
       "dedup_key": "20afbe7eba4ad63211ca2cd4"
-    },
-    {
-      "title": "AI is accelerating cyberattacks. The playbook looks familiar",
-      "summary": "Artificial intelligence is changing the game for cybersecurity experts, but hackers are still using familiar break-in tactics.",
-      "source": "CNBC Top News",
-      "published_at_utc": "2026-12-25T12:00:01Z",
-      "market": "美股",
-      "sentiment": "中性",
-      "url": "https://www.cnbc.com/2026/12/25/ai-cyberattacks-stolen-credentials-phishing.html",
-      "id": "n-02c7e09840",
-      "dedup_key": "02c7e0984076b80590134f98"
     },
     {
       "title": "[Exclusive] “A Strategic Bet on Semiconductor Materials” ... OCI Expands Phosphoric Acid Capacity - 매일경제",
@@ -533,6 +522,17 @@
       "dedup_key": "4cc5f7eb8274337948db44b3"
     },
     {
+      "title": "Is Cameco (TSX:CCO) Reasonable After Its New Enrichment Licence? - Yahoo Finance",
+      "summary": "Is Cameco (TSX:CCO) Reasonable After Its New Enrichment Licence?  Yahoo Finance",
+      "source": "Google News 英文（Uranium & Nuclear）",
+      "published_at_utc": "2026-12-24T17:08:42Z",
+      "market": "铀与核电",
+      "sentiment": "中性",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxONWtWenk3R3d6dkVWblpyYjc3cHU5YWNHRkpjQVV1bjB5TnhTYXZCR2FRcm42c19rR1FOUC1JbmRFWGhjSUdvNmxGVUFWWm1URGNaMXI5ZDhuTlhZQk5tWjVoR1FfRFBILUZQU0toNTlBdTVoU0xzTGxNeG55QXg0SlpPOC1SWVhxNDd6TDlYZ3NHOGJvOTE2RzVkWHQ4YTVKR1Zz?oc=5",
+      "id": "n-b425e7dec8",
+      "dedup_key": "b425e7dec8c893ba031e624e"
+    },
+    {
       "title": "Sale of Meta smart glasses banned in Netherlands",
       "summary": "Meta said it would appeal, saying the decision was based on \"an incorrect assessment\" of its products and privacy protections.",
       "source": "BBC Business",
@@ -544,17 +544,6 @@
       "dedup_key": "a88923e477c40eabe1d95f5a"
     },
     {
-      "title": "Weaponized AI makes cybersecurity my top play in 2027, says early Airbnb investor Rick Heitzmann",
-      "summary": "FirstMark Capital founder and partner Rick Heitzmann says he's aggressively investing in cybersecurity names due to the meteoric rise in AI-driven attacks.",
-      "source": "CNBC Top News",
-      "published_at_utc": "2026-12-24T16:34:28Z",
-      "market": "美股",
-      "sentiment": "中性",
-      "url": "https://www.cnbc.com/2026/12/24/ai-thats-weaponized-makes-cybersecurity-2027s-top-play-heitzmann-.html",
-      "id": "n-2689ff97a8",
-      "dedup_key": "2689ff97a8f60fbd337f256f"
-    },
-    {
       "title": "Tobacco giant Imperial Brands set to leave UK stock market in £30bn takeover",
       "summary": "Imperial Brands, which owns Davidoff cigarettes and Blu Vapes, would be the latest big UK company to leave the FTSE 100.",
       "source": "BBC Business",
@@ -564,6 +553,17 @@
       "url": "https://www.bbc.co.uk/news/articles/crpddvjpyx50o?at_medium=RSS&at_campaign=rss",
       "id": "n-d3006e07f0",
       "dedup_key": "d3006e07f0e54b800df2394b"
+    },
+    {
+      "title": "GRINM Semiconductor Materials Co., Ltd. Class A Market Cap – SSE:688432 - TradingView",
+      "summary": "GRINM Semiconductor Materials Co., Ltd. Class A Market Cap – SSE:688432  TradingView",
+      "source": "Google News 英文（Semiconductor Materials）",
+      "published_at_utc": "2026-12-24T14:56:59Z",
+      "market": "半导体材料",
+      "sentiment": "中性",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9SZlRsRUxHSE9CZUVRRVJFeWVUUXBVdXZQOHJrRk5weTVXYUtGUVhEZWRtd0dyT0xVS3U5Rld2R1FOWWwyMldFSHYzcE9Oa1hjbzdBNDhJbktWUC1rUEZJdzhXMTJTVkNxaldBUHBkbkYxX1Q0aWlHMQ?oc=5",
+      "id": "n-737558a5f3",
+      "dedup_key": "737558a5f35e6dc0132e54c5"
     },
     {
       "title": "US and China agree to extend trade truce by six months",
@@ -588,15 +588,15 @@
       "dedup_key": "aeef89c1a2a9787b05cc5f01"
     },
     {
-      "title": "Giant airship company goes into administration",
-      "summary": "The company says it has been unable to secure the necessary funding to take it into production.",
-      "source": "BBC Business",
-      "published_at_utc": "2026-12-24T13:34:28Z",
-      "market": "宏观/时政",
-      "sentiment": "中性",
-      "url": "https://www.bbc.co.uk/news/articles/c5n442ll0mgmo?at_medium=RSS&at_campaign=rss",
-      "id": "n-3626d870bf",
-      "dedup_key": "3626d870bfcc70d51c9e7d4b"
+      "title": "From ‘Home Alone’ to ‘The Santa Clause,’ what Christmas movies reveal about an insurance gap",
+      "summary": "Characters in popular Christmas movies endure several accidents and near misses — a seasonal reminder of the importance of disability coverage.",
+      "source": "CNBC Top News",
+      "published_at_utc": "2026-12-24T13:15:01Z",
+      "market": "美股",
+      "sentiment": "偏利空",
+      "url": "https://www.cnbc.com/2026/12/24/christmas-movies-long-term-disability-insurance.html",
+      "id": "n-dfb8d45eca",
+      "dedup_key": "dfb8d45eca95ec9430979b22"
     },
     {
       "title": "The S&P 500 Just Had Its Worst December Start Since 2018. History Says Here's What Tends to Happen in January. - Nasdaq",
@@ -608,17 +608,6 @@
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNUkNOVmRpeHR4R2RLM2FtSjJVd0lzQWdtSTJDWURlZDRTQTlBRkhxVHZnY1BleUd0R1laalU1QnFSNFYtYkc2bXBmUjFGRnZvUGVZRHNoV0RNQVQ5QlF3bkJIZk9rYi1aV0Zma2c3ZXJLUm9qQWRmNUlzLUlRbkpvN0xXelFkYXBtNUhjbWEyUm12N1RhR25PZHJkOGVwdlBScVA2UVdNZmMxeWRjMUYxWHBHd20yZGRXX2MyaGczZw?oc=5",
       "id": "n-687b2f5e09",
       "dedup_key": "687b2f5e09637bff59bf9806"
-    },
-    {
-      "title": "彤程新材(09607)股票股价_股价行情_讨论_资讯_财报_数据报告 - 雪球",
-      "summary": "彤程新材(09607)股票股价_股价行情_讨论_资讯_财报_数据报告  雪球",
-      "source": "Google News 中文（半导体材料）",
-      "published_at_utc": "2026-12-24T05:59:37Z",
-      "market": "半导体材料",
-      "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE1feE42Y1g4MzVoVlNpWkJaN3JUdEdMVnR0VlRCOS1DUEhaX0tGd3I5VVUyZFo4cDF1ZW1UQlNZbGZGXzVD?oc=5",
-      "id": "n-a0b33b1c18",
-      "dedup_key": "a0b33b1c1827a1158422d8ab"
     },
     {
       "title": "South Korea's 'divorce of the century' closes as court confirms $700m settlement",
@@ -676,15 +665,15 @@
       "dedup_key": "77e0b93d5d2131efe9a012b9"
     },
     {
-      "title": "Pet owners given more information on vet costs as reforms kick in",
-      "summary": "Large UK vets must now publish price lists for common treatments and clearer breakdowns of pet care plans",
-      "source": "BBC Business",
-      "published_at_utc": "2026-12-23T15:14:00Z",
-      "market": "宏观/时政",
+      "title": "华虹宏力：拟使用75.01亿元募集资金增资两家全资子公司 - 东方财富",
+      "summary": "华虹宏力：拟使用75.01亿元募集资金增资两家全资子公司  东方财富",
+      "source": "Google News 中文（半导体材料）",
+      "published_at_utc": "2026-12-23T13:28:16Z",
+      "market": "半导体材料",
       "sentiment": "中性",
-      "url": "https://www.bbc.co.uk/news/articles/c6p33w0xkvw1o?at_medium=RSS&at_campaign=rss",
-      "id": "n-1214432a49",
-      "dedup_key": "1214432a49a6d025ee265abf"
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1aNGtlX2l0MUNQRGhOOEc4ckRVTkIybHk2SG1rcXhtOWZ3MkYwaEVuZGl6RHI4aEdLbDVwb3JNTlB0WVdocFZGWVZadlJLWEwwQVVBbk82OVpxcHhjcy04RA?oc=5",
+      "id": "n-f94f2bdfef",
+      "dedup_key": "f94f2bdfef3642233d856d79"
     },
     {
       "title": "States launch home energy rebates after hiatus — some consumers can get $14,000 or more",
@@ -850,6 +839,17 @@
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMUVFZHdEanpidWdoT1BCSTVqQW8xa2F1bTVaaTQ1WjY2YWJ4SlFhMUZMcDlKNGZwaEhMOWNWdjZVWG9rNXZWUmlxWHBSZzd6NlcweGdPYWlNSnNpQUwzM3BLVHZBaUFrMGU4WmZfT3NrSDdXdjRFS2FsSXFYcGl1WXJ1SWxLbW9CamYzaGNoOE13WldHMzhLMXpBUQ?oc=5",
       "id": "n-c492ed6f13",
       "dedup_key": "c492ed6f13aea9773764856a"
+    },
+    {
+      "title": "Electronic Chemicals Market to Hit USD 62.4 Billion by 2034 as Photoresist Supply Tightens: Maximize Market Research - Webull",
+      "summary": "Electronic Chemicals Market to Hit USD 62.4 Billion by 2034 as Photoresist Supply Tightens: Maximize Market Research  Webull",
+      "source": "Google News 英文（Semiconductor Materials）",
+      "published_at_utc": "2026-12-09T08:00:00Z",
+      "market": "半导体材料",
+      "sentiment": "中性",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9RdmtXRElKV192TV9GX003V3VQOFUzT29GU2lhNHJpUFpuYkZ5aEJzYWRaWnFYRDgxMExfNm4yN05xM25kQ05uSjJsNXV0Ujk4VWxDMlZzZ1A?oc=5",
+      "id": "n-7638b6796d",
+      "dedup_key": "7638b6796d8571c4f61810c7"
     },
     {
       "title": "中国铀业(SZ001280)股票股价_股价行情_讨论_资讯_财报_数据报告 - 雪球",
