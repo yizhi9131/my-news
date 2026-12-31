@@ -2,7 +2,7 @@
   "meta": {
     "is_demo": false,
     "label": "自动抓取数据",
-    "generated_at_utc": "2026-12-31T12:03:47Z"
+    "generated_at_utc": "2026-12-31T20:06:55Z"
   },
   "indices": [
     {
@@ -10,230 +10,417 @@
       "symbol": "SPX",
       "name": "标普500",
       "market": "美股",
-      "price": 7331.44,
-      "change": -61.96,
-      "change_pct": -0.84
+      "price": 7252.06,
+      "change": -79.38,
+      "change_pct": -1.08
     },
     {
       "id": "ixic",
       "symbol": "IXIC",
       "name": "纳斯达克",
       "market": "美股",
-      "price": 24729.82,
-      "change": -206.51,
-      "change_pct": -0.83
+      "price": 24438.27,
+      "change": -291.55,
+      "change_pct": -1.18
     },
     {
       "id": "ccj",
       "symbol": "CCJ",
       "name": "Cameco",
       "market": "铀与核电",
-      "price": 65.48,
-      "change": -0.81,
-      "change_pct": -1.22
+      "price": 65.81,
+      "change": 0.33,
+      "change_pct": 0.5
     },
     {
       "id": "ura",
       "symbol": "URA",
       "name": "Global X 铀矿ETF",
       "market": "铀与核电",
-      "price": 29.53,
-      "change": -0.6,
-      "change_pct": -1.99
+      "price": 29.72,
+      "change": 0.19,
+      "change_pct": 0.64
     },
     {
       "id": "urnm",
       "symbol": "URNM",
       "name": "Sprott 铀矿ETF",
       "market": "铀与核电",
-      "price": 36.45,
-      "change": -0.58,
-      "change_pct": -1.57
+      "price": 36.98,
+      "change": 0.53,
+      "change_pct": 1.45
     },
     {
       "id": "uunto",
       "symbol": "U-UN.TO",
       "name": "SPUT 实物铀信托",
       "market": "铀与核电",
-      "price": 24.4,
-      "change": -0.05,
-      "change_pct": -0.2
+      "price": 24.6,
+      "change": 0.2,
+      "change_pct": 0.84
     },
     {
       "id": "hk1164",
       "symbol": "1164.HK",
       "name": "中广核矿业",
       "market": "铀与核电",
-      "price": 1.98,
-      "change": 0.06,
-      "change_pct": 3.13
+      "price": 1.91,
+      "change": -0.01,
+      "change_pct": -0.78
     }
   ],
   "news": [
     {
-      "title": "You may qualify for more student loan assistance at work in 2027. Here's how",
+      "title": "哈塞特：AI网络安全风险已较此前下降 美国政府正大规模加固网络防线",
+      "summary": "【哈塞特：AI网络安全风险已较此前下降 美国政府正大规模加固网络防线】面对人工智能(AI)技术突破引发的网络安全担忧，美国白宫国家经济委员会主任凯文·哈塞特表示，过去几周美国政府已经采取大规模行动应对潜在威胁，目前网络安全风险较最初发现问题时有所下降。与此同时，美国国家安全局(NSA)最新发布的警告却显示，传统加...",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-31T20:03:41Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://finance.eastmoney.com/a/202701013969610538.html",
+      "id": "n-9b8ce730cc",
+      "dedup_key": "9b8ce730cca1dc120e82ced6"
+    },
+    {
+      "title": "ICE棉花期货2026年上涨超过31% 创2021年以来最佳年度表现",
+      "summary": "ICE棉花期货2026年上涨超过31%，创2021年以来最佳年度表现。",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-31T20:00:36Z",
+      "market": "A股",
+      "sentiment": "偏利好",
+      "url": "https://finance.eastmoney.com/a/202701013969610437.html",
+      "id": "n-1589f98f2b",
+      "dedup_key": "1589f98f2b90f4208ba00585"
+    },
+    {
+      "title": "伦敦股市31日上涨",
+      "summary": "【伦敦股市31日上涨】英国伦敦股市《金融时报》100种股票平均价格指数12月31日报收于10960.29点，较前一交易日上涨11.66点，涨幅为0.11%。欧洲其他两大主要股指方面，法国巴黎股市CAC40指数报收于8377.92点，较前一交易日下跌27.09点，跌幅为0.32%；德国法兰克福股市31日休市。",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-31T19:55:40Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://finance.eastmoney.com/a/202701013969610361.html",
+      "id": "n-1a3bddf5d5",
+      "dedup_key": "1a3bddf5d535af94535e0f7e"
+    },
+    {
+      "title": "国际原油期货收盘大涨",
+      "summary": "【国际原油期货收盘大涨】WTI原油期货结算价为每桶80.87美元，上涨4.51美元，涨幅5.91%。布伦特原油期货结算价为每桶90.33美元，上涨6.01美元，涨幅7.13%。WTI原油期货2026年累计上涨超40%，为2021年以来最大涨幅。布伦特原油期货2026年累计上涨超48%，为2021年以来最大涨幅。",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-31T19:37:14Z",
+      "market": "A股",
+      "sentiment": "偏利好",
+      "url": "https://finance.eastmoney.com/a/202701013969609952.html",
+      "id": "n-0a39654f55",
+      "dedup_key": "0a39654f5557ce1818b9c1a5"
+    },
+    {
+      "title": "美国天然气期货2026年累计下跌约27% 创2023年以来最差年度表现",
+      "summary": "美国天然气期货2026年累计下跌约27%，创2023年以来最差年度表现。",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-31T19:37:14Z",
+      "market": "A股",
+      "sentiment": "偏利空",
+      "url": "https://finance.eastmoney.com/a/202701013969609865.html",
+      "id": "n-b1f6b607f8",
+      "dedup_key": "b1f6b607f875a99c5438bd30"
+    },
+    {
+      "title": "中国地震台网自动测定：01月01日03时21分在宁夏固原市原州区附近发生3.8级左右地震",
+      "summary": "中国地震台网自动测定：01月01日03时21分在宁夏固原市原州区附近（北纬36.00度，东经106.10度）发生3.8级左右地震，最终结果以正式速报为准。",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-31T19:25:18Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://finance.eastmoney.com/a/202701013969609764.html",
+      "id": "n-0640b06b21",
+      "dedup_key": "0640b06b214459b5b4cc8876"
+    },
+    {
+      "title": "伊朗称霍尔木兹海峡附近发生四起油轮爆炸事件",
+      "summary": "【伊朗称霍尔木兹海峡附近发生四起油轮爆炸事件】当地时间31日晚，伊朗伊斯兰革命卫队海军表示，当天早些时候，四艘油轮在霍尔木兹海峡附近发生爆炸。其中一艘油轮在盖奈姆岛以北发生爆炸并起火，另一艘在霍尔木兹海峡以西发生爆炸，另外两艘则在霍尔木兹海峡以东发生爆炸并起火。",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-31T19:22:49Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://finance.eastmoney.com/a/202701013969609582.html",
+      "id": "n-1959963f4f",
+      "dedup_key": "1959963f4fc3c7413e401857"
+    },
+    {
+      "title": "Copper prices jump the most since July 2025 after Trump’s 15% tariff",
+      "summary": "Copper futures rallied after Trump imposed a 15% U.S. tariff on refined copper imports from Jan. 1. The duty rises to 30% in 2028.",
+      "source": "CNBC Top News",
+      "published_at_utc": "2026-12-31T19:21:31Z",
+      "market": "美股",
+      "sentiment": "中性",
+      "url": "https://www.cnbc.com/2026/12/31/copper-prices-trump-tariff.html",
+      "id": "n-fdc318a710",
+      "dedup_key": "fdc318a7108abc8b0b786935"
+    },
+    {
+      "title": "美股三大指数集体下跌 纳指跌超1% 国际油价大涨",
+      "summary": "【美股三大指数集体下跌 纳指跌超1% 国际油价大涨】美东时间周四，美股三大指数集体下跌，截至发稿，道琼斯指数跌1.13%，纳斯达克综合指数跌1.38%，标普500指数跌1.22%。",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-31T19:17:11Z",
+      "market": "A股",
+      "sentiment": "偏利空",
+      "url": "https://finance.eastmoney.com/a/202612313969517236.html",
+      "id": "n-2020052920",
+      "dedup_key": "2020052920e7fccf3ec38bb7"
+    },
+    {
+      "title": "美国五年期国债收益率涨15个基点 刷新日高至5.04%",
+      "summary": "美国五年期国债收益率涨15个基点，刷新日高至5.04%。",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-31T19:15:35Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://finance.eastmoney.com/a/202701013969609085.html",
+      "id": "n-3a77ab1b7e",
+      "dedup_key": "3a77ab1b7ed59d40e4c62fef"
+    },
+    {
+      "title": "美国联邦航空管理局敲定了一项协议 授予美国政府一项认购权",
+      "summary": "美国联邦航空管理局（FAA）敲定了一项协议，授予美国政府一项认购权，可收购总部位于波士顿的初创公司Air Space Intelligence最多10%的股权。",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-31T19:04:37Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://finance.eastmoney.com/a/202701013969608939.html",
+      "id": "n-19d778553b",
+      "dedup_key": "19d778553b97bfb8fb945408"
+    },
+    {
+      "title": "波兰外交部：已就无人机侵犯领空向俄方递交抗议照会",
+      "summary": "【波兰外交部：已就无人机侵犯领空向俄方递交抗议照会】当地时间12月31日，波兰外交部发言人马切伊·韦维乌尔表示，外交部已就俄罗斯攻击型无人机12月26日侵犯波兰领空一事，在莫斯科和华沙两地同时向俄方递交抗议照会，并附有明确证实无人机来源的图片资料。",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-31T19:00:54Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://finance.eastmoney.com/a/202701013969607688.html",
+      "id": "n-958220cf58",
+      "dedup_key": "958220cf580fb7f8696fb4cd"
+    },
+    {
+      "title": "特朗普被曝尚未决定对伊朗动武",
+      "summary": "【特朗普被曝尚未决定对伊朗动武】据以色列方面12月31日消息，美国总统特朗普当天在与以色列记者巴拉克·拉维德简短通话时表示，他尚未决定是否再次对伊朗动武。当被问及30日与高级国家安全顾问举行的伊朗问题会议时，特朗普说：“我不能告诉你。我们还没有作出决定。目前还没有决定。”",
+      "source": "akshare 财经快讯 (stock_news_global_em)",
+      "published_at_utc": "2026-12-31T18:59:47Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://finance.eastmoney.com/a/202701013969607585.html",
+      "id": "n-03922122b2",
+      "dedup_key": "03922122b2b7fa102fc55be1"
+    },
+    {
+      "title": "2027 housing market forecast: Mortgage rates, home prices and the AI wild card",
+      "summary": "Experts forecast trends in the housing market for 2027, including how the artificial intelligence boom could reshape all aspects of residential real estate.",
+      "source": "CNBC Top News",
+      "published_at_utc": "2026-12-31T18:06:35Z",
+      "market": "美股",
+      "sentiment": "中性",
+      "url": "https://www.cnbc.com/2026/12/31/2027-housing-market-forecast-mortgage-rates-home-prices-and-ai.html",
+      "id": "n-b9d85d0686",
+      "dedup_key": "b9d85d0686911f465afe1df2"
+    },
+    {
+      "title": "Hassett says cyber risks have dropped even as NSA urges faster security upgrades",
+      "summary": "Following a warning from the NSA on the need for companies to upgrade their security systems, NEC Director said risks of come down of late.",
+      "source": "CNBC Top News",
+      "published_at_utc": "2026-12-31T17:37:44Z",
+      "market": "美股",
+      "sentiment": "偏利空",
+      "url": "https://www.cnbc.com/2026/12/31/-us-ai-post-quantum-cryptography-upgrade-guidance.html",
+      "id": "n-0bfd18fde6",
+      "dedup_key": "0bfd18fde6706ff900f0291a"
+    },
+    {
+      "title": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
+      "summary": "China rehearsed ways to keep U.S. forces out of a Taiwan conflict as it expanded options to strike, blockade or seize the island, according to the Pentagon.",
+      "source": "CNBC Top News",
+      "published_at_utc": "2026-12-31T17:03:21Z",
+      "market": "美股",
+      "sentiment": "中性",
+      "url": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
+      "id": "n-51c2b3804e",
+      "dedup_key": "51c2b3804eecbaff0ea74797"
+    },
+    {
+      "title": "Energy investing outlook for 2027: Four themes to watch",
+      "summary": "Can solar, wind, nuclear and battery storage stocks draw buyers back in 2027? A stock screen shows how far selected shares sit below analysts’ median price targets.",
+      "source": "CNBC Top News",
+      "published_at_utc": "2026-12-31T17:02:05Z",
+      "market": "美股",
+      "sentiment": "中性",
+      "url": "https://www.cnbc.com/2026/12/31/energy-investing-outlook-for-2027-four-themes-to-watch.html",
+      "id": "n-58908c2e4a",
+      "dedup_key": "58908c2e4abee0e3bed82ff0"
+    },
+    {
+      "title": "New Medicaid work requirements are about to go into effect. Many states are not ready",
+      "summary": "New Medicaid work requirements begin Jan. 1, and states are facing administrative challenges that could put eligible Americans' health coverage at risk.",
+      "source": "CNBC Top News",
+      "published_at_utc": "2026-12-31T16:20:58Z",
+      "market": "美股",
+      "sentiment": "中性",
+      "url": "https://www.cnbc.com/2026/12/31/medicaid-work-requirements-eligibility.html",
+      "id": "n-dd499f1f1d",
+      "dedup_key": "dd499f1f1ddfb627450c31c7"
+    },
+    {
+      "title": "2026年A股收官：银行板块年内上涨14%，国有大行领涨 - 21财经",
+      "summary": "2026年A股收官：银行板块年内上涨14%，国有大行领涨  21财经",
+      "source": "Google News 中文（A股/港股）",
+      "published_at_utc": "2026-12-31T15:49:02Z",
+      "market": "A股",
+      "sentiment": "偏利好",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOTk5qREEwdFp5Qk1yekxCQUI1aDYyemZZMlVxYy1HbWQ5Q2Z4eDY3SzJhbEtHY1J1TWI3eGo1Wm83cmdvX1FvcnYzZmJpOEhOUkg4eFg4UDJZQzg4RGljOTZJcVpwanE0QmpZb19DQXJKd3lCNDN2OFA2WEtlU0IxclJTTzlEMXZCNEdoTg?oc=5",
+      "id": "n-2d382beace",
+      "dedup_key": "2d382beaceaa0e1bcac9ed91"
+    },
+    {
+      "title": "Wall Street sees S&P 500 rising in 2027 — but it's split on how high it can go - Yahoo Finance",
+      "summary": "Wall Street sees S&amp;P 500 rising in 2027 — but it's split on how high it can go  Yahoo Finance",
+      "source": "Google News 英文（Fed/US Stocks）",
+      "published_at_utc": "2026-12-31T15:45:27Z",
+      "market": "美股",
+      "sentiment": "中性",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNQXZPRXU1LUdqX0s3ZE5fWUlwZ0I5SEJtVGVxLV9RRjYzcEhWZkp5VGZreXJ6My1xa0xZaWRBRXZtM0ZPTTRTZmh2WTBVbHBmb00xQ3JkclBQZTRZZlBrNU9fUUl1cVJyZjk1N1B3N05NTHdSbFZpN3VBMEFKaFlmVTRrOUFhQm1TN3hzVmJmeHNxaDRRRWF5dm9nbkRNRW5XT2FUV09DNzZvQ2N2VGFCaHY1QmltRjh6VU5ucFVEclRoR2VFMl9J?oc=5",
+      "id": "n-9f9792473c",
+      "dedup_key": "9f9792473c6af1df50d92cab"
+    },
+    {
+      "title": "Your boss can put $5,400 toward your student loans in 2027. Here's what to know",
       "summary": "Your boss could put up to $5,400 toward your student loans in 2027. And if you borrowed for your child’s degree, your loan payments could earn a 401(k) match.",
       "source": "CNBC Top News",
-      "published_at_utc": "2026-12-31T12:00:01Z",
+      "published_at_utc": "2026-12-31T15:23:57Z",
       "market": "美股",
       "sentiment": "中性",
       "url": "https://www.cnbc.com/2026/12/31/employer-student-loan-repayment-benefits-2027.html",
-      "id": "n-90a13df196",
-      "dedup_key": "90a13df1961f56d7832c5e06"
+      "id": "n-bf3dce3405",
+      "dedup_key": "bf3dce34059749d7fd2c1453"
     },
     {
-      "title": "美股航空股盘前走低 联合大陆航空、美国航空跌超2%",
-      "summary": "【美股航空股盘前走低 联合大陆航空、美国航空跌超2%】美股航空股盘前走低，联合大陆航空、美国航空跌超2%，达美航空、美国西南航空跌超1%。",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-31T11:58:08Z",
+      "title": "Why has the US banned Chinese cars?",
+      "summary": "Are Chinese cars more advanced than those made in the US or do state subsidies make them cheaper?",
+      "source": "BBC Business",
+      "published_at_utc": "2026-12-31T15:16:36Z",
+      "market": "宏观/时政",
+      "sentiment": "中性",
+      "url": "https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_medium=RSS&at_campaign=rss",
+      "id": "n-9fc98c03f9",
+      "dedup_key": "9fc98c03f98e526297c5b9f1"
+    },
+    {
+      "title": "Watch S&P 500 Heads for 4th Quarter with No Winning Month - Bloomberg.com",
+      "summary": "Watch S&amp;P 500 Heads for 4th Quarter with No Winning Month  Bloomberg.com",
+      "source": "Google News 英文（Fed/US Stocks）",
+      "published_at_utc": "2026-12-31T14:47:11Z",
+      "market": "美股",
+      "sentiment": "中性",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQS3lzd24tYkRDSmRXVjdGS3VVZTBRTnp5RVRrSFJkQ25TSVFnWVkxclpEanhmSDk5Sm5xSk51VmxZeG1QTGQxcE12ZXdSTXlUS3pwajZZd3A4a2ZTUUFqYmlHZFc4SUUzdWpKSXh0WXYtNmlnVV85YVJucHFVYWlkNjBCakhhS0FjZ3p1NXZFVndoQkNVQVpYc3h0OGFLcG5yd2JYWXZSUkZRdw?oc=5",
+      "id": "n-bf921ca1de",
+      "dedup_key": "bf921ca1dea405a593f23a79"
+    },
+    {
+      "title": "2026年A股：从暴涨到暴跌、从科技转向红利 - 财新",
+      "summary": "2026年A股：从暴涨到暴跌、从科技转向红利  财新",
+      "source": "Google News 中文（A股/港股）",
+      "published_at_utc": "2026-12-31T14:21:00Z",
       "market": "A股",
       "sentiment": "中性",
-      "url": "https://finance.eastmoney.com/a/202612313969374242.html",
-      "id": "n-6f3f682a9c",
-      "dedup_key": "6f3f682a9cbcd63995e3f07e"
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1qejd3SVBCLUMzTTE1aEdaanUtYVJINlJTOUEtaE40NXFabzRBUlZpR1BHS2c4MTA2Y0JkZ2I4Y2pIWDk4OElaaDl4VGJiX09EVHRMUXdYbjZWYmhhbk05OV9n?oc=5",
+      "id": "n-c03c9f018e",
+      "dedup_key": "c03c9f018e0080405119de29"
     },
     {
-      "title": "高端光模块出口飙涨超10000% AI算力硬件全球爆单",
-      "summary": "【高端光模块出口飙涨超10000% AI算力硬件全球爆单】2026年，我国AI相关算力硬件产品，成为拉动外贸增长的新动能。在四川，AI算力核心零部件企业聚焦集成电路研发制造；在广东，用于算力服务器散热的液冷产品加紧生产发往海外；在武汉，光模块生产线24小时不停机，龙头企业800G以上高端光模块出口同比增长超过10...",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-31T11:58:00Z",
-      "market": "A股",
-      "sentiment": "偏利好",
-      "url": "https://finance.eastmoney.com/a/202612313969372881.html",
-      "id": "n-f422a4e550",
-      "dedup_key": "f422a4e55047810e55e718c2"
-    },
-    {
-      "title": "深交所2026年股票成交额增长26.21% IPO募资额同比翻倍",
-      "summary": "【深交所2026年股票成交额增长26.21% IPO募资额同比翻倍】深交所数据显示，截至2026年12月31日，深市上市公司2910家，全年股票成交金额30.50万亿元，同比增长26.21%；股票筹资额4120.09亿元，同比增长88.97%，其中IPO募资额869.56亿元，同比增长102.44%，全年新增IP...",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-31T11:55:59Z",
-      "market": "A股",
-      "sentiment": "偏利好",
-      "url": "https://finance.eastmoney.com/a/202612313969372983.html",
-      "id": "n-a3ad962460",
-      "dedup_key": "a3ad962460661cf4871b62a6"
-    },
-    {
-      "title": "永福股份与华为数字能源签署战略合作协议",
-      "summary": "【永福股份与华为数字能源签署战略合作协议】据永福股份消息，12月31日，永福股份与华为数字能源技术有限公司（简称“华为数字能源”）签署战略合作协议。双方将建立战略合作伙伴关系，在全球光储及AIDC电力能源业务领域开展全方位合作。",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-31T11:55:00Z",
-      "market": "A股",
-      "sentiment": "中性",
-      "url": "https://finance.eastmoney.com/a/202612313969372645.html",
-      "id": "n-f25926f7bc",
-      "dedup_key": "f25926f7bcc6526848ff1bfc"
-    },
-    {
-      "title": "中指研究院 ：2026年千亿房企8家 百亿房企65家",
-      "summary": "【中指研究院 ：2026年千亿房企8家 百亿房企65家】中指研究院最新发布《2026年中国房企销售业绩解析》，2026年，100家房企销售总额为30754.4亿元，同比下降13.3%，降幅较上年收窄5.2个百分点。2026年，千亿房企8家，较上年同期减少2家；百亿房企65家，较上年同期减少8家。",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-31T11:53:00Z",
-      "market": "A股",
-      "sentiment": "中性",
-      "url": "https://finance.eastmoney.com/a/202612313969372711.html",
-      "id": "n-44ee99c15c",
-      "dedup_key": "44ee99c15c86d61dee507ebd"
-    },
-    {
-      "title": "金蝶最高400万年薪招产品安全总经理 应对AI时代安全问题",
-      "summary": "【金蝶最高400万年薪招产品安全总经理 应对AI时代安全问题】近期，国内50余家第三方支付机构的银企直连业务端口及相关结算账户，遭到黑客借助AI工具入侵。涉事企业多使用金蝶、用友等主流ERP系统，个别企业账户资金被盗划数百万元，部分攻击链条还涉及第四方接口。12月31日，财闻在招聘平台看到，金蝶软件在当日发布一个...",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-31T11:51:13Z",
-      "market": "A股",
-      "sentiment": "中性",
-      "url": "https://finance.eastmoney.com/a/202612313969369725.html",
-      "id": "n-eaa6be42ce",
-      "dedup_key": "eaa6be42ce13fe37f62ad0bd"
-    },
-    {
-      "title": "礼来：2027年1月1日至3月31日 为自费患者提供前两次Zepbound配药100美元优惠",
-      "summary": "【礼来：2027年1月1日至3月31日 为自费患者提供前两次Zepbound配药100美元优惠】礼来表示，2027年1月1日至3月31日，为自费患者提供前两次Zepbound配药100美元优惠。",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-31T11:49:23Z",
-      "market": "A股",
-      "sentiment": "中性",
-      "url": "https://finance.eastmoney.com/a/202612313969370064.html",
-      "id": "n-7a733defc0",
-      "dedup_key": "7a733defc02446293af83e4f"
-    },
-    {
-      "title": "MSCI新兴市场股票指数年内上涨4.3%",
-      "summary": "【MSCI新兴市场股票指数年内上涨4.3%】12月31日，MSCI新兴市场股票指数年内上涨4.3%，有望连续第四年收涨，MSCI新兴市场货币指数年内上涨3.3%。",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-31T11:48:07Z",
-      "market": "A股",
-      "sentiment": "偏利好",
-      "url": "https://finance.eastmoney.com/a/202612313969367756.html",
-      "id": "n-7b59af77f6",
-      "dedup_key": "7b59af77f6933316bf0fbdf0"
-    },
-    {
-      "title": "现货钯金扩大涨幅 上涨近5%",
-      "summary": "现货钯金扩大涨幅，上涨近5%。",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-31T11:47:28Z",
-      "market": "A股",
-      "sentiment": "偏利好",
-      "url": "https://finance.eastmoney.com/a/202612313969367674.html",
-      "id": "n-fbb74368e5",
-      "dedup_key": "fbb74368e51290f28a2a416e"
-    },
-    {
-      "title": "CoreWeave信贷利差从逾1200个基点回落至928个基点",
-      "summary": "【CoreWeave信贷利差从逾1200个基点回落至928个基点】AI云服务商CoreWeave信贷利差出现回落。Carson Investment Research数据显示，截至12月29日，CoreWeave五日中位数债券利差已降至928个基点，较2026年末高点的逾1200个基点明显收窄。",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-31T11:42:09Z",
-      "market": "A股",
-      "sentiment": "偏利空",
-      "url": "https://finance.eastmoney.com/a/202612313969367155.html",
-      "id": "n-a24c44defb",
-      "dedup_key": "a24c44defb111a5af6ba9796"
-    },
-    {
-      "title": "国常会：要准确把握供销合作社综合改革方向",
-      "summary": "【国常会：要准确把握供销合作社综合改革方向】李强主持召开国务院常务会议，会议指出，要准确把握供销合作社综合改革方向，坚守为农服务主责主业，更加聚焦农资供给、农业社会化服务、城乡商贸流通、再生资源回收利用等重点任务，创新体制机制，理顺社企关系，强化政策支持，推动供销合作事业持续健康发展。",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-31T11:42:05Z",
-      "market": "A股",
-      "sentiment": "中性",
-      "url": "https://finance.eastmoney.com/a/202612313969364895.html",
-      "id": "n-2624301220",
-      "dedup_key": "2624301220f777dd2b9f6b14"
-    },
-    {
-      "title": "花旗将游戏公司Roblox目标价从55美元上调至80美元",
-      "summary": "花旗将游戏公司Roblox目标价从55美元上调至80美元。",
-      "source": "akshare 财经快讯 (stock_news_global_em)",
-      "published_at_utc": "2026-12-31T11:41:46Z",
-      "market": "A股",
-      "sentiment": "中性",
-      "url": "https://finance.eastmoney.com/a/202612313969367081.html",
-      "id": "n-2c0b53fd00",
-      "dedup_key": "2c0b53fd005c5714d75885e8"
-    },
-    {
-      "title": "Trump hits refined copper imports with 15% tariff - Reuters",
-      "summary": "Trump hits refined copper imports with 15% tariff  Reuters",
+      "title": "Wall Street Bulls Look Optimistic About Uranium Energy (UEC): Should You Buy? - Yahoo Finance Singapore",
+      "summary": "Wall Street Bulls Look Optimistic About Uranium Energy (UEC): Should You Buy?  Yahoo Finance Singapore",
       "source": "Google News 英文（Uranium & Nuclear）",
-      "published_at_utc": "2026-12-31T11:10:14Z",
+      "published_at_utc": "2026-12-31T13:30:03Z",
       "market": "铀与核电",
       "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPS0wzbFFhYTlBOFFPcDlDb1FlWVZuYXR4WDBmQnFINEJzOVNreFJUODl5dGNDWng3S0lYUEt3cHBqc2h5MXZuZ3N5MTNNc1V6V1hFdGd4eURBRFB3RzBZaHdUdkprbTRWY0lSUnVMeGRnekhieDljNGZibVA3Z1NHeTRzQWdkb1ZsblRnX1NvOGxHS2g5aVRfc3hSaWUwTGhlX29NYUtiVzJiVGdhRVJpQjNpck1QSzFmNVE?oc=5",
-      "id": "n-b690e45e8c",
-      "dedup_key": "b690e45e8c615e33ceea9996"
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOZ1NtQUFpNDZ3RWNRM2JBa3h2b2dBQWlrR0gyY0dFYnZRa2dldFJkaEVWNTBvVHRzanhUdmtiUngwc3VTOGJQM2dmZl9UUlRmN0g5aVB2eENtdWt4cFl4bFdyR1hiZm5oRGJxMEhPQm9ZaXdMWUx2TERmekdkQUN5a3RFMUQ2cjNpZWc?oc=5",
+      "id": "n-cd32dbb301",
+      "dedup_key": "cd32dbb301e0d844255ae15c"
     },
     {
-      "title": "Oil prices jump 6% on report Trump is weighing major new strikes on Iran, heads for biggest annual gain in 5 years",
-      "summary": "Brent and WTI crude futures rose after The New York Times reported that President Donald Trump was considering major new strikes on Iran.",
-      "source": "CNBC Top News",
-      "published_at_utc": "2026-12-31T10:34:24Z",
+      "title": "2026年A股市值版图重排：国有大行守顶，硬科技入局 - 同花顺财经",
+      "summary": "2026年A股市值版图重排：国有大行守顶，硬科技入局  同花顺财经",
+      "source": "Google News 中文（A股/港股）",
+      "published_at_utc": "2026-12-31T13:13:57Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBMV09BUzdDdEZWVXdPb2d5WC0tMXFRNm9KUi1QdXhvZFJXaFpOZ0hRZVY5Q1BEMkYtODZfTmlaSHNTV04wczRfNDV6dXJacHNJNDBQVG0ybk5FblhJZUI5WA?oc=5",
+      "id": "n-19177ce340",
+      "dedup_key": "19177ce3403ef7a4faa4a8a0"
+    },
+    {
+      "title": "2027 Stock Market Outlook: It Rests Largely On AI, Earnings, Inflation — And Of Course, The Fed - Investor's Business Daily",
+      "summary": "2027 Stock Market Outlook: It Rests Largely On AI, Earnings, Inflation — And Of Course, The Fed  Investor's Business Daily",
+      "source": "Google News 英文（Fed/US Stocks）",
+      "published_at_utc": "2026-12-31T13:00:00Z",
       "market": "美股",
-      "sentiment": "偏利好",
-      "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
-      "id": "n-b0b07e5fd5",
-      "dedup_key": "b0b07e5fd5080a2ed053f5b2"
+      "sentiment": "中性",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNVVpuOGR6V3BsUmlOOUFVaVpjMGFtd0V6aE1lbVFRN213WVBRUFpjUDYzdUkyeDMzcEFmczdqLUE5QU1VUnVlZDZKeHF6MGM4R05DVEhwZnk2aGZpck9BNzltZzJXcWYxcGF4SlU2NWF1Nkg5NWE0X3ZnTVlEX0lSNWZEMXBPUTVGcWQySll0Sk45UzRVVjB5clJ0bw?oc=5",
+      "id": "n-a8838da318",
+      "dedup_key": "a8838da3183c775872434af2"
+    },
+    {
+      "title": "鼎龙股份(300054.SZ)：截至今年三季度末，公司已布局四十余款高端晶圆光刻胶，十款产品已实现批量订单交付 - 证券之星",
+      "summary": "鼎龙股份(300054.SZ)：截至今年三季度末，公司已布局四十余款高端晶圆光刻胶，十款产品已实现批量订单交付  证券之星",
+      "source": "Google News 中文（半导体材料）",
+      "published_at_utc": "2026-12-31T12:54:03Z",
+      "market": "半导体材料",
+      "sentiment": "中性",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9pUEwxbWxERkNHWWRVVVh4VFNta3E0YnZlMVpIeEZkcVRaWm1lQW1zMnJrWmplMl9kcVJOaGhTNm90S3RTN2x6VXRVcFpzTTVsZTRpQTN6Z2JrTmEyLS1xN3V0VXE?oc=5",
+      "id": "n-3340bab054",
+      "dedup_key": "3340bab0542e985c129576af"
+    },
+    {
+      "title": "Living in the shadow of India's uranium mines - DW.com",
+      "summary": "Living in the shadow of India's uranium mines  DW.com",
+      "source": "Google News 英文（Uranium & Nuclear）",
+      "published_at_utc": "2026-12-31T12:44:02Z",
+      "market": "铀与核电",
+      "sentiment": "中性",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPZzViOGRQd0xkb1pXZFFoZXVuNHJOekNSeTFsMXFmeE1rTGVDX1FNajI2ZjZMZlBGN0hwWnVOLXVnM2VYaHByQ3NqR0FSeUVydWxzSjFNQVJrSlVRYXB6eDVvOGhEQ1h6ZjVpVWN6RlBBcUFIblI3UFlWSzlJX1piZTJqVjl5LXhL?oc=5",
+      "id": "n-8e9b9b0925",
+      "dedup_key": "8e9b9b0925c47d79e75d11bd"
+    },
+    {
+      "title": "港股午评：恒生指数涨0.95% 恒生科技指数涨0.23% - 东方财富",
+      "summary": "港股午评：恒生指数涨0.95% 恒生科技指数涨0.23%  东方财富",
+      "source": "Google News 中文（A股/港股）",
+      "published_at_utc": "2026-12-31T12:19:59Z",
+      "market": "港股",
+      "sentiment": "中性",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4wN2JORmo2aGdJU01Uc3lQTEoxQVA3Vm9jS201LVhHaWJuWkNoR3pRdUNFel9hUUJRVTNDcnFZS2M4dDJPVUthemlhYjBEYV9wNmVMU0hIRHNCRldBSEQxcA?oc=5",
+      "id": "n-4ab53a0a6c",
+      "dedup_key": "4ab53a0a6cd7efffe93a93c9"
+    },
+    {
+      "title": "From Gucci to Lululemon: How a boss's blunder can hurt a business",
+      "summary": "Company leaders' ill-judged remarks can provoke a backlash which takes time to undo.",
+      "source": "BBC Business",
+      "published_at_utc": "2026-12-31T12:06:55Z",
+      "market": "宏观/时政",
+      "sentiment": "中性",
+      "url": "https://www.bbc.co.uk/news/articles/cvj66889373do?at_medium=RSS&at_campaign=rss",
+      "id": "n-a4943d88cc",
+      "dedup_key": "a4943d88cccd0b5f3bc4ea5b"
+    },
+    {
+      "title": "2026年A股市场画像：超560万亿元天量成交，红利抬头、AI霸榜、“股王”几度易主 - 证券时报",
+      "summary": "2026年A股市场画像：超560万亿元天量成交，红利抬头、AI霸榜、“股王”几度易主  证券时报",
+      "source": "Google News 中文（A股/港股）",
+      "published_at_utc": "2026-12-31T10:33:00Z",
+      "market": "A股",
+      "sentiment": "中性",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1hNEFnUjlaU1VPNklwa2J3cUZickRrRzd3SVh0b3R0aU5HdEVMZVFtS3NkM29PS3BPR0lUNnQ3SUNaMHRGc1FTcmhqQ3JmbFBGcWtBdFlIeWdHOTRu?oc=5",
+      "id": "n-5c61f80d81",
+      "dedup_key": "5c61f80d8133b1e664b047d7"
     },
     {
       "title": "（年终特稿）A股2026年红盘收官 机构看好明年走势 - 中国新闻网",
@@ -247,15 +434,15 @@
       "dedup_key": "d362e86a808d2efc97bdfcf0"
     },
     {
-      "title": "Stock Investors Survived 2026, but Few of Their Early Assumptions Did - The New York Times",
-      "summary": "Stock Investors Survived 2026, but Few of Their Early Assumptions Did  The New York Times",
-      "source": "Google News 英文（Fed/US Stocks）",
-      "published_at_utc": "2026-12-31T10:01:26Z",
-      "market": "美股",
+      "title": "2026收官！A股先扬后抑 全年40只股翻倍 - 东方财富",
+      "summary": "2026收官！A股先扬后抑 全年40只股翻倍  东方财富",
+      "source": "Google News 中文（A股/港股）",
+      "published_at_utc": "2026-12-31T10:06:09Z",
+      "market": "A股",
       "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNZUVtTGR2cV9aemVVRGlfTEJINnJnc1gyUzc2V2I4Ui11ZXJDN0NiLTV2d25zanJDUjFPVlNMOXRROUYzR05HeTR5RGpaZThqR2hkZlVtb1BrWkl0dnFvN3VZNkxQSDdUR3RrNlRGM0JzX3NzSW91TmNQNW5nb0xubUZoelc?oc=5",
-      "id": "n-cebcada987",
-      "dedup_key": "cebcada9872554da4109f124"
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1QRTdLRG9iZ0Q3dVFLMnRNMElhSmgwdjU2bEg3QnJXa2xhTktNWllBTHNpSFVKdU91eER3X3dfOHhLMGxGRnBZNmVrU1pueFNDWEpqWjA0ZzltUUNjd3lHQQ?oc=5",
+      "id": "n-899ba8dcfa",
+      "dedup_key": "899ba8dcfaf962b098ba7725"
     },
     {
       "title": "上海新阳：公司业务为集成电路制造及先进封装用关键工艺材料的研发、生产、销售和服务_公司新闻 - 证券之星",
@@ -267,28 +454,6 @@
       "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5TdG5SWTBlQTBnSWg4eDVmTlBqMEE0VGludnc0VTNJbkhyb2Z2eDNHMWtwUUtOVkhPX1RkQ2ZSVUxSdnRvWVJzMlIwZTdhT1djMUo0T1ZRb19qT1owbjNLWmtn?oc=5",
       "id": "n-2b24b969f1",
       "dedup_key": "2b24b969f12f1c8b3549abad"
-    },
-    {
-      "title": "2026年A股收官！涨幅前10个股出炉！ - 21财经",
-      "summary": "2026年A股收官！涨幅前10个股出炉！  21财经",
-      "source": "Google News 中文（A股/港股）",
-      "published_at_utc": "2026-12-31T09:35:53Z",
-      "market": "A股",
-      "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQZHdLVnRPTC1fbHNGMlNFNnJLWWtoOEUwSmFpT3pOemVYQkdfa0JEX2k5UGVWalhrM2lvM1pUMzR4dy1GZGlDRzE2SmdqSjFlWW1MVGJ1cXJobWtVQm0tNTNyWGQ1dEZPcFEwekQzYzZvMHJVdHFyTGI0TENVQTlwRU5tSmNHY2dsMElGMA?oc=5",
-      "id": "n-4ddab00311",
-      "dedup_key": "4ddab00311bdc90f1650ad9b"
-    },
-    {
-      "title": "2026年A股成交总额超560万亿元 - 证券时报",
-      "summary": "2026年A股成交总额超560万亿元  证券时报",
-      "source": "Google News 中文（A股/港股）",
-      "published_at_utc": "2026-12-31T09:28:00Z",
-      "market": "A股",
-      "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBFNmdZMFpnbTJTYTZuN2NLcW1HRGJ0V0pTVGFfdHlGMXhPV0ZTTVFaOFlKSzU0SVkwcFhEWnV5RnhtZ0RzaERXZGRWMUg5S1ZhOHB4MlZ1RzNwalFB?oc=5",
-      "id": "n-f24be90f74",
-      "dedup_key": "f24be90f740302afe22b69f3"
     },
     {
       "title": "Household energy bills forecast to fall in spring - but by just 1%",
@@ -335,17 +500,6 @@
       "dedup_key": "4f698a579c68f87cc91433b5"
     },
     {
-      "title": "央广财经早报｜黄金、原油大跌；A股“国家队”最新表态；外卖补贴“十条”落地 - 东方财富",
-      "summary": "央广财经早报｜黄金、原油大跌；A股“国家队”最新表态；外卖补贴“十条”落地  东方财富",
-      "source": "Google News 中文（A股/港股）",
-      "published_at_utc": "2026-12-31T07:37:44Z",
-      "market": "A股",
-      "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9kUklMc1VmMXU2aHhPQk9sQlpRcThydWhILTBMVDdfOGItQ0JGbUJVR2tjV0d1aXdiUUMxUks0cVVUeUItbHpaVUJpWVRQdjVTM3h5eTNJbjhFdm9rYS1NZkc4X3Z5dw?oc=5",
-      "id": "n-124d269406",
-      "dedup_key": "124d2694061ceeb1b245713e"
-    },
-    {
       "title": "South Korea's Samyang Holdings to Acquire G2E for ₩43.4 Billion, Expanding Semiconductor Materials Reach with CMP Pads - BigGo Finance",
       "summary": "South Korea's Samyang Holdings to Acquire G2E for ₩43.4 Billion, Expanding Semiconductor Materials Reach with CMP Pads  BigGo Finance",
       "source": "Google News 英文（Semiconductor Materials）",
@@ -368,17 +522,6 @@
       "dedup_key": "de3592bc6281e5995180e9c3"
     },
     {
-      "title": "A股减速器概念板块午后持续走强，高位人气股粤宏远A上演“地天板” - 中国基金报",
-      "summary": "A股减速器概念板块午后持续走强，高位人气股粤宏远A上演“地天板”  中国基金报",
-      "source": "Google News 中文（A股/港股）",
-      "published_at_utc": "2026-12-31T07:20:00Z",
-      "market": "A股",
-      "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5jcG1TTDB5MzBJcXp5YkIzNEtfWHFZVjc1X2JIdmdOTkNiMHg2clVNMERWdXptQUk2ZFd6Nm1oS1cta2RodnRkcTFOQ1h6NFdtZDVpYThVZUJSZUlvVW1WMkF4NE5fLWRTQk5HUGVGakd2WHliaDBweGt3?oc=5",
-      "id": "n-fb81f9f1d9",
-      "dedup_key": "fb81f9f1d9a364d65272a181"
-    },
-    {
       "title": "Samyang Holdings Acquires Jituen for 43.4 Billion Won, Expands Semiconductor Materials Business - 파이낸셜뉴스",
       "summary": "Samyang Holdings Acquires Jituen for 43.4 Billion Won, Expands Semiconductor Materials Business  파이낸셜뉴스",
       "source": "Google News 英文（Semiconductor Materials）",
@@ -388,50 +531,6 @@
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9XbF80R0drOUVDOU9uY0E0c2Z0dldaWjNBTnNvb0FpeURNZFgwMGk0U2tiZkFUYzdIcGRpUVJsc0VLZDVzeEFmR0JUeUVPQ1ppYjBHZV9LUzA?oc=5",
       "id": "n-52e6b6eae1",
       "dedup_key": "52e6b6eae17d46119e5a7fcf"
-    },
-    {
-      "title": "Booming pharma stocks face a testing year of cheaper GLP-1s, cancer trials, and patent cliffs",
-      "summary": "Pharma stocks enter 2027 with lofty valuations and looming patent cliffs, as cheaper obesity drugs and promising new cancer treatments put growth to the test.",
-      "source": "CNBC Top News",
-      "published_at_utc": "2026-12-31T06:00:01Z",
-      "market": "美股",
-      "sentiment": "中性",
-      "url": "https://www.cnbc.com/2026/12/31/pharma-2027-obesity-drugs-cancer.html",
-      "id": "n-8a642b6704",
-      "dedup_key": "8a642b670472ce57da811c71"
-    },
-    {
-      "title": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
-      "summary": "China rehearsed ways to keep U.S. forces out of a Taiwan conflict as it expanded options to strike, blockade or seize the island, according to the Pentagon.",
-      "source": "CNBC Top News",
-      "published_at_utc": "2026-12-31T05:39:43Z",
-      "market": "美股",
-      "sentiment": "中性",
-      "url": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
-      "id": "n-51c2b3804e",
-      "dedup_key": "51c2b3804eecbaff0ea74797"
-    },
-    {
-      "title": "恒生指数涨0.22%，百货业板块涨幅居前｜港股收评 - 证券之星",
-      "summary": "恒生指数涨0.22%，百货业板块涨幅居前｜港股收评  证券之星",
-      "source": "Google News 中文（A股/港股）",
-      "published_at_utc": "2026-12-31T05:14:09Z",
-      "market": "港股",
-      "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBjem9idVZxdmYtTFdLSDM3VWVoMXUtVjctMG9BZmlFUlA3YnF0RzIyVWpNXzFQdUw3UzEtMEJrSW1yRWJ3NG8wbm1QYWdWNnFJa2ZjUmk0WHRSWl96czdnUjVB?oc=5",
-      "id": "n-dd2d8e4c83",
-      "dedup_key": "dd2d8e4c83b44c7e165a15b3"
-    },
-    {
-      "title": "中芯国际：12月30日融券卖出2.53万股，融资融券余额85.47亿元 - 搜狐网",
-      "summary": "中芯国际：12月30日融券卖出2.53万股，融资融券余额85.47亿元  搜狐网",
-      "source": "Google News 中文（半导体材料）",
-      "published_at_utc": "2026-12-31T05:08:38Z",
-      "market": "半导体材料",
-      "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPdzNReTZsdzA3Ri1xNEU0Zlhrd2F0SF9CeTVXOWktNXN2MlFEUnNDRnp3VExrYk4yNjh2OG94WUsyVDJ6NTVabUFrUUxqdG4xNHNZQVFvOVNvWjRXd2hGTFpaWFlqOHFoT3pZRWlCeUluaU5xOEp2UHZILWI5dXBadUxMWXdfMWtL?oc=5",
-      "id": "n-7e919062ff",
-      "dedup_key": "7e919062ffd74b8f684e9642"
     },
     {
       "title": "A股午评：三大指数集体收涨，超4500只个股飘红 - 北京日报",
@@ -478,17 +577,6 @@
       "dedup_key": "0ae214d527a30139a6ffa14a"
     },
     {
-      "title": "火线评论｜[回眸与展望] AI驱动冰与火 A股跌宕又一年 - 财新",
-      "summary": "火线评论｜[回眸与展望] AI驱动冰与火 A股跌宕又一年  财新",
-      "source": "Google News 中文（A股/港股）",
-      "published_at_utc": "2026-12-31T00:40:14Z",
-      "market": "A股",
-      "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE05cXV1WThORXJ3NDd2TWVBUUNMS1UwTThwSW9fcU1uVGYxNkh1LThZaWNkeEtUcmY5ZGowNDZlT0xDVlNLTTNmM1hualhxZTVzU1ZKZ1JOcERGMVBWblc2Y253?oc=5",
-      "id": "n-32e8925091",
-      "dedup_key": "32e89250914aacaba4e1fe74"
-    },
-    {
       "title": "Rising costs and fears of blackouts: Inside the battle to keep Britain's lights on",
       "summary": "Questions are being raised about Britain's energy security and the system's increasing cost.",
       "source": "BBC Business",
@@ -522,28 +610,6 @@
       "dedup_key": "81a1ddc41f4501895acb1188"
     },
     {
-      "title": "鼎龙股份12月30日回应先进封装话题：围绕2.5D/3D工艺前瞻布局CMP及封装材料_公司新闻 - 证券之星",
-      "summary": "鼎龙股份12月30日回应先进封装话题：围绕2.5D/3D工艺前瞻布局CMP及封装材料_公司新闻  证券之星",
-      "source": "Google News 中文（半导体材料）",
-      "published_at_utc": "2026-12-30T23:06:38Z",
-      "market": "半导体材料",
-      "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1HLXYzUFpGOEhDUlZpeFUwNXhXMmx3R3Q1cmNHX3I3c2pRT3EzWk45QXBhUUMyQkZJZV9MTWF5Q1hEUEpjMEEtY0p5NXpMQVY4TXJXSE1tRm9xT0U0M0JfXzVn?oc=5",
-      "id": "n-fb7dea3c51",
-      "dedup_key": "fb7dea3c51d5330209e10110"
-    },
-    {
-      "title": "Uranium Dimer Simulation May Need Just 130 Qubits With New Methods - Quantum Zeitgeist",
-      "summary": "Uranium Dimer Simulation May Need Just 130 Qubits With New Methods  Quantum Zeitgeist",
-      "source": "Google News 英文（Uranium & Nuclear）",
-      "published_at_utc": "2026-12-30T23:03:29Z",
-      "market": "铀与核电",
-      "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPMUtmNUlDX3lqelEzSjdTRngxSERkS2xHaDRrUHp0dkl3NWVVVXltcFFVUTJGVzl3cjZtRGdyeHc3Z2FmOUJWT3R5d001NTVDbEg3NDRZSnhVcWFXX3pva2hidk84alBvZVd0dW10MFRhTHV2YUJjVUlTbmtpZkF3aU50Z1pFaGZu?oc=5",
-      "id": "n-4b78e71d10",
-      "dedup_key": "4b78e71d108f18fdfc22b241"
-    },
-    {
       "title": "Nevada Company Betting On Wyoming Uranium Comeback With Converse County Deal - Cowboy State Daily",
       "summary": "Nevada Company Betting On Wyoming Uranium Comeback With Converse County Deal  Cowboy State Daily",
       "source": "Google News 英文（Uranium & Nuclear）",
@@ -553,17 +619,6 @@
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNYVF1UWdBbWdsWVFuTTAtbU1rdXBkS2JPN3F5eE9fWjFxTTRydFhnbGs3VXk2aVZhY0Zab2UyVVFIc3BWbTAtNTZmTVBSRlJZRkY4UHVicktFNnJudVB6STNDcGdtUXQ2ckFDV1FPNG1lNVpBZTFKbzkxbHd2ZUdtYkdEZjJSdUwwUkFsY3NSWXN1b1htMFZiQ1pyTGtweWwtWFRGN0xPb1o5aGVoWHpUYVpTY2xLelpq?oc=5",
       "id": "n-151874ba17",
       "dedup_key": "151874ba1703e1ee5f623e96"
-    },
-    {
-      "title": "World shares stay down after hawkish Fed minutes, oil drops - Reuters",
-      "summary": "World shares stay down after hawkish Fed minutes, oil drops  Reuters",
-      "source": "Google News 英文（Fed/US Stocks）",
-      "published_at_utc": "2026-12-30T22:04:56Z",
-      "market": "美股",
-      "sentiment": "偏利空",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOX2ZFRTRnSWEybC1qbFg4bnlIa25fTmFJQTNLa2dobUlSRjBZay1JOTNJYVpCM2dMNE1QME9QLUxtNnNITzhoV2JScVZOV0RuMURhTk5UUVZoZjJ2NWJ3Z3d4TWJ5QjRFQkZzcHdUMWtwQzdhaTFzUm1Xby1ENVJUcG52OA?oc=5",
-      "id": "n-351c9bbdbb",
-      "dedup_key": "351c9bbdbb3f5647463f4181"
     },
     {
       "title": "US stock market today: Dow Jones and S&P 500 declined as Fed signals more rate hikes in 2027 - Beinsure",
@@ -577,61 +632,6 @@
       "dedup_key": "9eba9823f71083b19511277d"
     },
     {
-      "title": "Fed officials see more rate hikes ahead, with some open to bigger moves, minutes show",
-      "summary": "The Federal Reserve on Wednesday released minutes from its Dec. 8-9 meeting.",
-      "source": "CNBC Top News",
-      "published_at_utc": "2026-12-30T19:43:41Z",
-      "market": "美股",
-      "sentiment": "中性",
-      "url": "https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html",
-      "id": "n-23a8bc1f2b",
-      "dedup_key": "23a8bc1f2bdd4f443d59d480"
-    },
-    {
-      "title": "Google says the Gemini hack was material. It hasn’t said why",
-      "summary": "In disclosing a hack related to its Gemini models, Alphabet chose to go the SEC route.",
-      "source": "CNBC Top News",
-      "published_at_utc": "2026-12-30T18:24:15Z",
-      "market": "美股",
-      "sentiment": "中性",
-      "url": "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
-      "id": "n-87e20bcdc5",
-      "dedup_key": "87e20bcdc502700a969e0798"
-    },
-    {
-      "title": "Restaurant bankruptcies hit record high in 2026",
-      "summary": "Restaurant bankruptcies hit a high in 2026, with at least 790 filings, according to BankruptcyData.",
-      "source": "CNBC Top News",
-      "published_at_utc": "2026-12-30T17:39:28Z",
-      "market": "美股",
-      "sentiment": "中性",
-      "url": "https://www.cnbc.com/2026/12/30/restaurant-bankruptcies-2026.html",
-      "id": "n-2150498ab8",
-      "dedup_key": "2150498ab8326659df2d8592"
-    },
-    {
-      "title": "Wall St wobbles as AI recovery fizzles out ahead of Fed minutes - Yahoo Finance",
-      "summary": "Wall St wobbles as AI recovery fizzles out ahead of Fed minutes  Yahoo Finance",
-      "source": "Google News 英文（Fed/US Stocks）",
-      "published_at_utc": "2026-12-30T17:21:40Z",
-      "market": "美股",
-      "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQVTdFN3I0MzBqT256dDdtcjhVcHpRQ3NabmI5UlhMRXhOZkhfQ0JoQUs3anltTHVnN2F6LXJVMml6a2ZiMlhRa2RfRnhJMGkzcWpyUXhCbS05M2RDQWVzNUJKZldoUkd2T25ZdjVsSlRkb1BTbTBpaW5SdFZXXzhqblllU01Tbm8tUl9ZdXFSb3F4b2pCV2c?oc=5",
-      "id": "n-54d2fc2033",
-      "dedup_key": "54d2fc2033fc2b668ab964ab"
-    },
-    {
-      "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
-      "summary": "Kering told media outlets the comments \"do not reflect the substance or spirit of the discussion\".",
-      "source": "BBC Business",
-      "published_at_utc": "2026-12-30T16:27:31Z",
-      "market": "宏观/时政",
-      "sentiment": "中性",
-      "url": "https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss",
-      "id": "n-d5036170f8",
-      "dedup_key": "d5036170f864fb1eea9a9ace"
-    },
-    {
       "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
       "summary": "Alexandr Wang apologised for his language and said his comments had been taken \"out of context\".",
       "source": "BBC Business",
@@ -643,6 +643,17 @@
       "dedup_key": "5b728ed5653ad3a3210009d3"
     },
     {
+      "title": "彤程新材(09607)股票股价_股价行情_讨论_资讯_财报_数据报告 - 雪球",
+      "summary": "彤程新材(09607)股票股价_股价行情_讨论_资讯_财报_数据报告  雪球",
+      "source": "Google News 中文（半导体材料）",
+      "published_at_utc": "2026-12-30T14:25:14Z",
+      "market": "半导体材料",
+      "sentiment": "中性",
+      "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE1feE42Y1g4MzVoVlNpWkJaN3JUdEdMVnR0VlRCOS1DUEhaX0tGd3I5VVUyZFo4cDF1ZW1UQlNZbGZGXzVD?oc=5",
+      "id": "n-a0b33b1c18",
+      "dedup_key": "a0b33b1c1827a1158422d8ab"
+    },
+    {
       "title": "股票行情快报：中国铀业（001280）12月30日主力资金净卖出823.00万元_主力研究 - 证券之星",
       "summary": "股票行情快报：中国铀业（001280）12月30日主力资金净卖出823.00万元_主力研究  证券之星",
       "source": "Google News 中文（铀与核电）",
@@ -652,17 +663,6 @@
       "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE90Z2VWN1NxS1A3MHFFaE9lQ3BPUVJVSG1VMVNtVV9LUFZ5REtSeUtpd01seXdNQW1YNklHdkVKMUF5UkJkMXJNUks3emF0ZHZLX1lNVUtCVTEzZmU0dTU0YW1n?oc=5",
       "id": "n-1311cd466c",
       "dedup_key": "1311cd466c8c4403989b1583"
-    },
-    {
-      "title": "Google says cutting-edge AI code stolen in Christmas hack",
-      "summary": "The breach adds to a wave of cyber-attacks that have been linked to the rise of advanced new AI systems.",
-      "source": "BBC Business",
-      "published_at_utc": "2026-12-30T10:47:35Z",
-      "market": "宏观/时政",
-      "sentiment": "中性",
-      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
-      "id": "n-3958cdbdae",
-      "dedup_key": "3958cdbdaee2c06d9e2e5fe4"
     },
     {
       "title": "中国铀业(001280.SZ)：12月29日获融资买入0.20亿元 融资融券余额5.55亿元 - Moomoo",
@@ -720,6 +720,17 @@
       "dedup_key": "439d9520bc72ff5467ad2851"
     },
     {
+      "title": "中芯国际(00981)_中芯国际怎么样 - 热门讨论 - 雪球",
+      "summary": "中芯国际(00981)_中芯国际怎么样 - 热门讨论  雪球",
+      "source": "Google News 中文（半导体材料）",
+      "published_at_utc": "2026-12-29T07:37:19Z",
+      "market": "半导体材料",
+      "sentiment": "中性",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9lYWdYd0Y2OTdXNm13ME0yZ2FZS2xsXzJBZktYVHJpRVZsS2ZOT3ktb1lWQVFiX0FyMmlBMGRBMGFiM2NYM0dfTmkzVU9LZ29UaG83YWJR?oc=5",
+      "id": "n-5d8657d1bf",
+      "dedup_key": "5d8657d1bfb664d65e3fcc48"
+    },
+    {
       "title": "华虹宏力盘中涨超5% 美芯片管制法案将自动成法 代工涨价预期升温 - 东方财富",
       "summary": "华虹宏力盘中涨超5% 美芯片管制法案将自动成法 代工涨价预期升温  东方财富",
       "source": "Google News 中文（半导体材料）",
@@ -729,17 +740,6 @@
       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9USUFRWVlYVUZESDlLSk5ISHlBSFFRVGRZNWhSWndYbGlVTFItUHdad0Z3N19PNTdNSlRvdDUyRENiRGtndEpjUXVPZUIzb25CS2d6LWZyY2t2cU4yclhMbWpXTUk5Zw?oc=5",
       "id": "n-16f3f1113b",
       "dedup_key": "16f3f1113b84354372fab2cb"
-    },
-    {
-      "title": "彤程新材(09607)股票股价_股价行情_讨论_资讯_财报_数据报告 - 雪球",
-      "summary": "彤程新材(09607)股票股价_股价行情_讨论_资讯_财报_数据报告  雪球",
-      "source": "Google News 中文（半导体材料）",
-      "published_at_utc": "2026-12-29T02:42:28Z",
-      "market": "半导体材料",
-      "sentiment": "中性",
-      "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE1feE42Y1g4MzVoVlNpWkJaN3JUdEdMVnR0VlRCOS1DUEhaX0tGd3I5VVUyZFo4cDF1ZW1UQlNZbGZGXzVD?oc=5",
-      "id": "n-a0b33b1c18",
-      "dedup_key": "a0b33b1c1827a1158422d8ab"
     },
     {
       "title": "中国铀业：12月28日融资买入2151.31万元，融资融券余额5.55亿元 - 同花顺财经",
